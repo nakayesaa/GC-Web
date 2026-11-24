@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102821">
+  <meta name="description" content="Explore Green Cold’s illustrative MEP project portfolio and an interactive chilled-water CRAH cutaway.">
+  <title>Green Cold | MEP Project Portfolio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./assets/model-viewer.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header class="masthead">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="Green Cold home"><span class="brandmark" aria-hidden="true"></span><span>GREEN<span class="brandgap">COLD</span><small>MEP ENGINEERING</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#explorer">3D explorer</a>
+        <a href="#qualification" class="nav-qualification">Qualification</a>
+      </nav>
+      <button class="button button-outline nav-action" data-qualification>Request a project pack</button>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="shell hero-shell">
+        <div class="hero-content">
+          <p class="eyebrow light"><span></span> Mission-critical MEP</p>
+          <h1 id="hero-heading">Built for critical<br>environments<span>.</span></h1>
+          <p class="hero-intro">Explore data centre cooling projects by system, installation scope and commissioning evidence.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#projects">Explore projects</a>
+            <a class="button button-ghost" href="#explorer"><span class="cube-icon" aria-hidden="true"></span> Interactive CRAH</a>
+          </div>
+        </div>
+        <span class="hero-caption">Illustrative data hall</span>
+      </div>
+    </section>
+
+    <section id="projects" class="projects shell" aria-labelledby="projects-heading">
+      <p class="eyebrow"><span></span> Project portfolio</p>
+      <div class="section-heading">
+        <h2 id="projects-heading">Find comparable work.</h2>
+        <p>Browse by system and delivery type. These sample records show what a buyer can review before prequalification.</p>
+      </div>
+      <div class="filter-bar">
+        <div class="filters">
+          <label>System<select id="system-filter"><option value="">All systems</option><option value="equipment">CRAH installation</option><option value="water">Chilled-water distribution</option><option value="air">Air distribution</option></select></label>
+          <label>Delivery type<select id="delivery-filter"><option value="">All delivery types</option><option value="retrofit">Live retrofit</option><option value="new">New build</option></select></label>
+          <button id="clear-filters" type="button" class="text-button" hidden>Clear filters</button>
+        </div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+      <div id="project-grid" class="project-grid"></div>
+      <p id="empty-projects" class="empty" hidden>No sample projects match these filters. <button class="text-button" data-reset-filters>Clear filters</button></p>
+    </section>
+
+    <section id="explorer" class="explorer" aria-labelledby="explorer-heading">
+      <div class="shell">
+        <p class="eyebrow light"><span></span> Interactive equipment</p>
+        <div class="section-heading">
+          <h2 id="explorer-heading">Inside a chilled-water CRAH.</h2>
+          <p>Rotate the cutaway and select a point to see what each component does and how it is checked.</p>
+        </div>
+        <div class="viewer-layout">
+          <div class="viewer-stage">
+            <model-viewer id="crah" src="./assets/crah.glb" alt="Illustrative CRAH cutaway showing filter, cooling coil, fan and chilled-water pipework" camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="26deg 70deg 105%" field-of-view="30deg" min-camera-orbit="auto 42deg 65%" max-camera-orbit="auto 113deg 165%" loading="eager" exposure="1.15" shadow-intensity=".45">
+              <div slot="poster" class="viewer-poster"></div>
+            </model-viewer>
+            <div class="viewer-status"><span class="live-dot"></span><span id="viewer-status">Loading 3D model</span></div>
+            <button id="reset-view" class="viewer-reset" type="button" aria-label="Reset camera view">Reset view</button>
+            <div class="viewer-instructions"><span>Click a point</span><span>Drag to rotate</span><span>Scroll or pinch to zoom</span></div>
+          </div>
+          <aside class="viewer-panel" aria-label="Equipment information">
+            <p class="eyebrow panel-label">Component explorer</p>
+            <div id="component-detail" aria-live="polite">
+              <h3 id="component-title">Cooling coil</h3>
+              <p id="component-description"></p>
+              <dl><dt>What to verify</dt><dd id="component-proof"></dd></dl>
+            </div>
+            <div id="component-menu" class="component-menu" aria-label="Select a component"></div>
+          </aside>
+        </div>
+        <p class="model-note">Illustrative model · Geometry based on a chilled-water CRAH. Project evidence is reviewed separately.</p>
+      </div>
+    </section>
+
+    <section id="qualification" class="qualification shell" aria-labelledby="qualification-heading">
+      <div>
+        <p class="eyebrow"><span></span> Prequalification</p>
+        <h2 id="qualification-heading">Get the evidence behind the work.</h2>
+        <p>Review the proposed scope, project references and supporting records with our sales team. Release of individual documents depends on client approval.</p>
+      </div>
+      <button class="button button-dark" data-qualification>Request a project pack</button>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-content">
+      <a class="brand" href="#top"><span class="brandmark" aria-hidden="true"></span><span>GREEN<span class="brandgap">COLD</span><small>MEP ENGINEERING</small></span></a>
+      <p>Competition prototype. Projects and images are illustrative.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <button type="button" class="close-dialog" aria-label="Close dialog">×</button>
+      <div id="dialog-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>

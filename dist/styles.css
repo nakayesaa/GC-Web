@@ -170,7 +170,7 @@ dialog::backdrop{background:#222222a6}
 .products-intro p{max-width:430px;margin-top:18px;font-size:clamp(17px,1.5vw,21px);color:var(--muted)}
 .products-intro img{width:100%;height:auto;aspect-ratio:1.85;object-fit:cover;display:block;border-radius:14px;filter:saturate(.66)}
 .products-jump{display:flex;align-items:center;flex-wrap:wrap;gap:13px 22px;margin-top:22px}
-.products-jump>a:last-child,.product-source{font-size:15px;font-weight:620;text-decoration:underline;text-underline-offset:4px}
+.products-jump>a:last-child{font-size:15px;font-weight:620;text-decoration:underline;text-underline-offset:4px}
 .catalog,.client-references{border-top:1px solid var(--line);padding-top:25px;scroll-margin-top:15px}
 .catalog-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px 22px;margin-bottom:17px}
 .catalog-heading h2{font-size:clamp(32px,4.5vw,58px);font-weight:560}

@@ -26,16 +26,26 @@ h1,h2,h3{line-height:1.04;letter-spacing:-.055em}
 .button-dark:hover{background:#194a30}
 .button-white{background:#fff;color:var(--brand-green)}
 .button-white:hover{background:var(--brand-wash)}
-.hero{min-height:clamp(520px,52vw,750px);position:relative;isolation:isolate;display:flex;align-items:end;background:#212121;color:#fff;border-radius:15px;overflow:hidden;padding:clamp(24px,4.4vw,72px)}
+.hero{--hero-gutter:clamp(12px,1.35vw,26px);--hero-inset:clamp(22px,3.8vw,72px);min-height:max(580px,calc(100svh - 2 * var(--hero-gutter)));margin:var(--hero-gutter) var(--hero-gutter) 0;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:76px;background:#182027;color:#fff;border-radius:24px;overflow:hidden;padding:clamp(24px,2.9vw,48px) var(--hero-inset) clamp(38px,7.5vh,96px)}
 .hero-image,.hero::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero-image{object-fit:cover;object-position:center 53%;filter:saturate(.45)}
-.hero::after{content:"";background:linear-gradient(0deg,#101010e0 0%,#1515154d 43%,transparent 74%),linear-gradient(90deg,#17171764,transparent 78%)}
-.hero-discipline{position:absolute;top:clamp(27px,4.2vw,68px);left:clamp(24px,4.4vw,72px);font-size:14px;letter-spacing:.025em;color:#f2f2f2}
-.hero-content{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(194px,245px);gap:24px;align-items:end;padding-bottom:12px}
+.hero-image{object-fit:cover;object-position:72% 50%;filter:saturate(.75)}
+.hero::after{content:"";pointer-events:none;background:linear-gradient(0deg,#10161bd9,transparent 68%),linear-gradient(180deg,#11181b96,transparent 30%),linear-gradient(90deg,#11181b73,transparent 77%)}
+.hero-masthead,.hero-nav{display:flex;align-items:center}
+.hero-masthead{justify-content:space-between;gap:14px}
+.hero-brand{background:#fff;border-radius:8px;padding:10px 13px}
+.hero-brand img{width:clamp(128px,16vw,214px)}
+.hero-nav{gap:clamp(12px,2.7vw,40px);white-space:nowrap}
+.hero-nav-link{font-size:15px;font-weight:650;padding-block:12px}
+.hero-nav-link:hover{text-decoration:underline;text-underline-offset:5px}
+.hero-contact{border-color:#ffffff85;background:#15202b70;color:#fff;border-radius:7px}
+.hero-contact:hover{background:#fff;color:var(--brand-green)}
+.hero a:focus-visible{outline-color:#fff}
+.hero-content{width:min(100%,820px)}
 .eyebrow{font:13px/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-green)}
-.hero h1{font-size:clamp(52px,6vw,98px);font-weight:535;line-height:.97;letter-spacing:-.066em;margin-left:-.06em}
-.hero-bottom{display:flex;align-items:start;flex-direction:column;gap:18px;padding-bottom:3px}
-.hero-bottom p{font-size:16px;line-height:1.55;color:#f1f1f1}
+.hero h1{font-size:clamp(54px,7vw,112px);font-weight:535;line-height:.95;letter-spacing:-.066em}
+.hero-content p{max-width:400px;margin-top:22px;font-size:clamp(16px,1.15vw,19px);line-height:1.5;color:#f1f1f1}
+.hero-content .button{margin-top:24px;border-radius:7px}
+.hero-content .button span{font-size:18px}
 .projects{padding-block:82px 75px}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin:0 0 29px}
 .section-heading .eyebrow{margin-bottom:13px}
@@ -139,12 +149,16 @@ dialog::backdrop{background:#222222a6}
   :root{--shell:calc(100% - 32px)}
   .masthead{height:65px;gap:10px}
   .masthead nav{gap:13px;font-size:14px}
-  .hero{min-height:470px;padding:24px 20px 35px;border-radius:9px}
-  .hero-discipline{left:20px;top:22px}
-  .hero-content{grid-template-columns:1fr;gap:16px}
-  .hero h1{font-size:clamp(40px,10vw,65px);margin:0}
-  .hero-bottom{gap:13px}
-  .hero-bottom p{font-size:15px;max-width:310px}
+  .hero{--hero-inset:clamp(15px,4.2vw,24px);min-height:max(510px,calc(100svh - 2 * var(--hero-gutter)));padding-top:18px;padding-bottom:32px;border-radius:16px;gap:50px}
+  .hero-image{object-position:80% 50%}
+  .hero-masthead,.hero-nav{gap:10px}
+  .hero-brand{padding:8px}
+  .hero-brand img{width:clamp(110px,30vw,145px)}
+  .hero-nav-link,.hero-nav .hero-contact{font-size:13px}
+  .hero-nav .hero-contact{min-height:42px;padding-inline:8px}
+  .hero h1{font-size:clamp(35px,9.6vw,65px)}
+  .hero-content p{margin-top:16px;max-width:310px}
+  .hero-content .button{margin-top:19px}
   .button{padding-inline:13px;font-size:14px}
   .projects,.explorer{padding-block:41px}
   .filter-bar{align-items:start;flex-direction:column;gap:8px}
@@ -167,6 +181,7 @@ dialog::backdrop{background:#222222a6}
   .footer-content{align-items:start;flex-direction:column;gap:16px}
   .dialog-content{padding:23px}
 }
+@media(max-width:350px){.hero-masthead{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 @media print{
   body>*:not(dialog),.close-dialog,.dialog-actions{display:none!important}

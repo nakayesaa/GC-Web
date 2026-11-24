@@ -88,8 +88,9 @@ select{appearance:none;color:var(--ink);background:var(--white);min-height:43px;
 .project-preview-caption>strong{font-size:clamp(22px,3vw,43px);line-height:1.04;font-weight:570;letter-spacing:-.04em}
 .project-grid{display:grid;min-width:0;border-top:1px solid var(--line)}
 .project{display:grid;grid-template-columns:minmax(80px,.31fr) minmax(0,1fr);gap:16px;align-items:center;border-bottom:1px solid var(--line);padding:16px 9px;min-width:0;transition:background .15s}
-.project[data-preview-active],.project:hover{background:var(--brand-wash)}
-.project[data-preview-active]{box-shadow:inset 2px 0 var(--brand-green)}
+.project[data-preview-active]{background:#22222208}
+.project:hover{background:#2222220d}
+.project:focus-visible{outline-color:#545454}
 .project-image{overflow:hidden;border-radius:4px;background:#ececec}
 .project img{display:block;width:100%;height:auto;aspect-ratio:1.1;object-fit:cover;filter:saturate(.7)}
 .card-content{min-width:0}

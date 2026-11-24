@@ -5,8 +5,9 @@ const projects = [
     type: 'Live retrofit',
     delivery: 'retrofit',
     systems: ['equipment', 'water'],
-    image: 'live-retrofit.webp',
-    alt: 'Illustrative CRAH cabinet with the fan and cooling coil exposed',
+    image: 'project-crah.webp',
+    system: 'CRAH & chilled water', model: 'crah',
+    alt: 'Illustrative CRAH cabinet with its access panel open',
     summary: 'Replace perimeter cooling units within an agreed changeover window.',
     role: 'Mechanical installation and commissioning support',
     scope: 'Set the replacement CRAH units, connect chilled-water branches and condensate drains, and coordinate tie-ins with the controls team.',
@@ -19,7 +20,8 @@ const projects = [
     type: 'New build',
     delivery: 'new',
     systems: ['water'],
-    image: 'distribution.webp',
+    image: 'project-pump.webp',
+    system: 'Chilled-water distribution', model: 'pump',
     alt: 'Illustrative chilled-water piping and pump in a mechanical bay',
     summary: 'Connect a new data hall cooling package to the facility water loop.',
     role: 'Pipework fabrication and installation',
@@ -33,8 +35,9 @@ const projects = [
     type: 'Live retrofit',
     delivery: 'retrofit',
     systems: ['air', 'equipment'],
-    image: 'airflow.webp',
-    alt: 'Illustrative raised-floor data hall, server rack and airflow arrows',
+    image: 'project-airflow.webp',
+    system: 'Raised-floor air distribution', model: 'hall',
+    alt: 'Illustrative data hall with raised-floor grilles in front of server racks',
     summary: 'Improve air delivery to rack intakes in an operating data hall.',
     role: 'Air distribution installation and testing support',
     scope: 'Reconfigure grille locations, seal bypass paths and check airflow at the rack intake after the change.',
@@ -64,167 +67,209 @@ const components = [
     proof: 'Point-to-point checks, controller response and test records for alarms and monitoring.' }
 ];
 
+const models = {
+  crah: { asset: 'crah.glb', title: 'Inside a chilled-water CRAH', alt: 'CRAH cutaway showing coil, fan, filter and water connections', orbit: '26deg 70deg 105%', components },
+  pump: {
+    asset: 'pump-skid.glb', title: 'Inside a chilled-water pump skid',
+    alt: 'Chilled-water pump with motor, coupling, casing and pressure gauge',
+    orbit: '23deg 62deg 104%',
+    components: [
+      { id:'motor', name:'Drive motor', point:'-.42m .40m .10m', normal:'0m .5m 1m', description:'The motor drives the pump shaft. The skid keeps the motor and pump aligned on a shared base.', proof:'Motor nameplate, rotation check and coupling alignment record.' },
+      { id:'coupling', name:'Coupling and guard', point:'-.07m .30m .105m', normal:'0m 0m 1m', description:'The coupling transmits torque while the guard covers the rotating connection.', proof:'Alignment readings, correct installation and guard in place before operation.' },
+      { id:'casing', name:'Pump casing', point:'.23m .35m .145m', normal:'0m 0m 1m', description:'Water enters the end-suction connection and exits at the top discharge. The volute collects flow from the impeller.', proof:'Design duty point, operating flow and differential pressure.' },
+      { id:'gauge', name:'Pressure gauge', point:'.638m .445m .038m', normal:'0m 0m 1m', description:'The gauge measures pressure at this point in the loop. Readings help the team check how the pump operates.', proof:'Instrument calibration and recorded operating pressure.' }
+    ]
+  },
+  hall: {
+    asset: 'data-hall.glb', title: 'Airflow inside the data hall',
+    alt: 'Cutaway data hall with CRAH, perforated floor grilles, server rack and pump skid',
+    orbit: '18deg 57deg 108%',
+    components: [
+      { id:'cr', name:'Downflow CRAH', point:'-3.62m 1.74m .50m', normal:'0m 0m 1m', description:'The CRAH draws in warm return air, cools it through the coil and supplies air below the floor.', proof:'Airflow and functional test records for the cooling unit.' },
+      { id:'grille', name:'Perforated floor grille', point:'-1.85m .364m .96m', normal:'0m 1m 0m', description:'Perforated tiles let supply air rise from the plenum in front of the rack intake.', proof:'Tile locations, measured airflow and checks for unsealed bypass paths.' },
+      { id:'rack', name:'Server rack intake', point:'-1.35m 1.42m .69m', normal:'0m 0m 1m', description:'Servers draw cooler air from the front and exhaust warmer air at the back.', proof:'Rack inlet temperature readings before and after the changes.' },
+      { id:'loop', name:'Chilled-water connection', point:'-2.86m .78m .19m', normal:'0m .5m 1m', description:'The blue and orange pipe runs represent the chilled-water supply and return. The pump circulates water from the plant to the CRAH.', proof:'Equipment and pipework records with the correct flow direction and connections.' }
+    ]
+  }
+};
+
 const byId = id => document.getElementById(id);
 const grid = byId('project-grid');
-const systemFilter = byId('system-filter');
-const deliveryFilter = byId('delivery-filter');
 const dialog = byId('dialog');
 const dialogBody = byId('dialog-body');
-const model = byId('crah');
-const componentMenu = byId('component-menu');
-const viewStatus = byId('viewer-status');
-let selected = null;
-let pointerStart = null;
+const activeProject = projects.find(project => project.id === new URLSearchParams(location.search).get('id'));
 let dialogOpener = null;
 
-function renderProjects() {
-  const matches = projects.filter(project =>
-    (!systemFilter.value || project.systems.includes(systemFilter.value)) &&
-    (!deliveryFilter.value || project.delivery === deliveryFilter.value));
-  grid.innerHTML = matches.map(project => `
-    <button class="project" type="button" data-project="${project.id}" aria-label="View ${project.title}">
-      <img src="./assets/${project.image}" alt="${project.alt}" loading="lazy" width="800" height="444">
-      <span class="card-content">
-        <span class="card-type">${project.type}</span>
-        <span class="card-heading">${project.title}</span>
-        <span class="card-summary">${project.summary}</span>
-        <span class="card-footer"><span>View project</span><span>Illustrative</span></span>
-      </span>
-    </button>`).join('');
-  byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'project' : 'projects'}`;
-  byId('empty-projects').hidden = matches.length !== 0;
-  byId('clear-filters').hidden = !(systemFilter.value || deliveryFilter.value);
+function setupPortfolio() {
+  const system = byId('system-filter');
+  const delivery = byId('delivery-filter');
+  function render() {
+    const matches = projects.filter(project =>
+      (!system.value || project.systems.includes(system.value)) &&
+      (!delivery.value || project.delivery === delivery.value));
+    grid.dataset.count = matches.length;
+    grid.innerHTML = matches.map(project => `
+      <a class="project" href="./project.html?id=${project.id}">
+        <div class="project-image"><img src="./assets/${project.image}" alt="${project.alt}" width="900" height="600"></div>
+        <div class="card-content">
+          <span class="card-type">${project.type}</span>
+          <h3 class="card-heading">${project.title}</h3>
+          <p class="card-summary">${project.summary}</p>
+          <span class="card-footer">View project</span>
+        </div>
+      </a>`).join('');
+    byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'project' : 'projects'}`;
+    byId('empty-projects').hidden = matches.length !== 0;
+    byId('clear-filters').hidden = !(system.value || delivery.value);
+  }
+  function clear() { system.value = ''; delivery.value = ''; render(); }
+  system.addEventListener('change', render);
+  delivery.addEventListener('change', render);
+  byId('clear-filters').addEventListener('click', clear);
+  document.querySelector('[data-reset-filters]').addEventListener('click', clear);
+  render();
 }
 
-function clearFilters() {
-  systemFilter.value = '';
-  deliveryFilter.value = '';
-  renderProjects();
+function showProject(project) {
+  const page = byId('project-content');
+  if (!project) {
+    page.innerHTML = '<div class="empty"><h1>Project unavailable</h1><p><a class="text-button" href="./#projects">Back to all projects</a></p></div>';
+    return;
+  }
+  const model = models[project.model];
+  document.title = `${project.title} | Green Cold`;
+  page.innerHTML = `
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./#projects">All projects</a><span aria-hidden="true">/</span><span>${project.system}</span></nav>
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="case-intro">
+        <p class="eyebrow">${project.type} · Illustrative project</p>
+        <h1 id="case-title">${project.title}</h1>
+        <p class="case-summary">${project.summary}</p>
+        <div class="case-actions"><a class="button button-dark" href="#explorer">Explore in 3D</a><button class="button button-outline" data-qualification>Request project pack</button></div>
+      </div>
+      <figure class="case-image"><img src="./assets/${project.image}" alt="${project.alt}" width="900" height="600" fetchpriority="high"><figcaption>Illustrative project imagery</figcaption></figure>
+    </section>
+    <section class="case-overview" aria-labelledby="overview-heading">
+      <div><p class="eyebrow">Project record</p><h2 id="overview-heading">Scope and evidence.</h2></div>
+      <div class="case-facts">
+        <div><h3>Example scope</h3><p><strong>${project.role}.</strong> ${project.scope}</p></div>
+        <div><h3>Project constraint</h3><p>${project.constraint}</p></div>
+        <div><h3>Evidence to review</h3><p>${project.evidence}</p></div>
+      </div>
+    </section>
+    <section id="explorer" class="explorer" aria-labelledby="explorer-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">Interactive system view</p><h2 id="explorer-heading">${model.title}.</h2></div>
+        <p>Rotate the model and select a point to see what each component does and how the team checks it.</p>
+      </div>
+      <div class="viewer-layout">
+        <div class="viewer-stage">
+          <model-viewer id="equipment-model" src="./assets/${model.asset}" alt="${model.alt}" camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="${model.orbit}" field-of-view="30deg" min-camera-orbit="auto 32deg 65%" max-camera-orbit="auto 115deg 170%" exposure="1.15" shadow-intensity=".4" loading="eager" poster="./assets/${project.model === 'crah' ? 'crah-poster.webp' : project.image}"></model-viewer>
+          <div class="viewer-status"><span class="live-dot"></span><span id="viewer-status">Loading 3D model</span></div>
+          <button id="reset-view" class="viewer-reset" type="button">Reset view</button>
+          <div class="viewer-instructions"><span>Click a point</span><span>Drag to rotate</span><span>Scroll or pinch to zoom</span></div>
+        </div>
+        <aside class="viewer-panel" aria-label="Equipment information">
+          <p class="eyebrow panel-label">Component explorer</p>
+          <div id="component-detail" aria-live="polite"><h3 id="component-title"></h3><p id="component-description"></p><dl><dt>What to verify</dt><dd id="component-proof"></dd></dl></div>
+          <div id="component-menu" class="component-menu" aria-label="Select a component"></div>
+        </aside>
+      </div>
+      <p class="section-note">Illustrative 3D model. Project evidence is reviewed separately.</p>
+    </section>`;
+  setupViewer(model, project.model);
 }
 
-function openDialog(contents, opener) {
-  if (!dialog.open) dialogOpener = opener;
-  dialogBody.innerHTML = contents;
-  dialog.scrollTop = 0;
-  if (!dialog.open) dialog.showModal();
-  dialog.querySelector('.close-dialog').focus();
+function setupViewer(config, modelId) {
+  const model = byId('equipment-model');
+  const menu = byId('component-menu');
+  const status = byId('viewer-status');
+  let pointerStart = null;
+  function select(id) {
+    const item = config.components.find(component => component.id === id);
+    if (!item) return;
+    byId('component-title').textContent = item.name;
+    byId('component-description').textContent = item.description;
+    byId('component-proof').textContent = item.proof;
+    for (const button of document.querySelectorAll('[data-component]'))
+      button.setAttribute('aria-pressed', String(button.dataset.component === id));
+  }
+  config.components.forEach((item,index) => {
+    const number = index + 1;
+    const hotspot = document.createElement('button');
+    hotspot.type = 'button';
+    hotspot.className = 'hotspot';
+    hotspot.slot = `hotspot-${item.id}`;
+    hotspot.dataset.position = item.point;
+    hotspot.dataset.normal = item.normal;
+    hotspot.dataset.component = item.id;
+    hotspot.textContent = number;
+    hotspot.setAttribute('aria-label', `Inspect ${item.name}`);
+    hotspot.addEventListener('click', () => select(item.id));
+    model.append(hotspot);
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.className = 'component-option';
+    option.dataset.component = item.id;
+    option.innerHTML = `<span class="number" aria-hidden="true">${number}</span><span>${item.name}</span>`;
+    option.addEventListener('click', () => select(item.id));
+    menu.append(option);
+  });
+  select(config.components[0].id);
+  model.addEventListener('load', () => { status.textContent = '3D model ready'; });
+  model.addEventListener('error', () => { status.textContent = '3D unavailable · use the component list'; });
+  if (modelId === 'crah') {
+    model.addEventListener('pointerdown', event => { pointerStart = { x:event.clientX,y:event.clientY }; });
+    model.addEventListener('pointercancel', () => { pointerStart = null; });
+    model.addEventListener('click', event => {
+      if (!pointerStart || !model.loaded || typeof model.positionAndNormalFromPoint !== 'function') return;
+      const distance = Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y);
+      pointerStart = null;
+      if (distance > 7 || event.target.closest('button')) return;
+      const hit = model.positionAndNormalFromPoint(event.clientX,event.clientY)?.position;
+      if (!hit) return;
+      const { x,y,z } = hit;
+      if (y > 1.78 && z > .36) select('controls');
+      else if (y > 1.55) select('filter');
+      else if (x > .45 && y > .35 && y < 1.45) select('water');
+      else if (y > .9 && y < 1.55) select('coil');
+      else if (x < -.36 && y < .68 && y > .24) select('drain');
+      else if (y < .74 && y > .24 && Math.abs(x) < .43) select('fan');
+    });
+  }
+  byId('reset-view').addEventListener('click', () => {
+    model.cameraOrbit = config.orbit;
+    model.cameraTarget = 'auto auto auto';
+    model.fieldOfView = '30deg';
+    model.jumpCameraToGoal?.();
+    select(config.components[0].id);
+  });
 }
 
-function showProject(project, opener) {
-  openDialog(`
-    <p class="eyebrow"><span></span> Illustrative project</p>
-    <h2 id="dialog-title">${project.title}</h2>
-    <p>${project.summary}</p>
-    <dl class="case-facts">
-      <div><dt>Delivery</dt><dd>${project.type}</dd></div>
-      <div><dt>Example scope</dt><dd>${project.role}</dd></div>
-    </dl>
-    <div class="case-section"><h3>Scope of work</h3><p>${project.scope}</p></div>
-    <div class="case-section"><h3>Project constraint</h3><p>${project.constraint}</p></div>
-    <div class="case-section"><h3>Evidence to review</h3><p>${project.evidence}</p></div>
-    <div class="dialog-actions">
-      <button class="button button-dark" data-qualification="${project.id}">Request project pack</button>
-      <a href="#explorer" class="button button-outline" data-explore>Explore the CRAH in 3D</a>
-    </div>`, opener);
-}
-
-function showPack(project, opener) {
-  openDialog(`
-    <p class="eyebrow"><span></span> Prequalification</p>
-    <h2 id="dialog-title">Project pack preview</h2>
-    <p>${project ? project.title : 'Data centre mechanical works'}</p>
+function showPack(opener) {
+  dialogOpener = opener;
+  dialogBody.innerHTML = `
+    <p class="eyebrow">Prequalification</p><h2 id="dialog-title">Project pack preview</h2>
+    <p>${activeProject?.title || 'Data centre mechanical works'}</p>
     <ul class="pack-list">
       <li><strong>Comparable references.</strong> Completed projects matched to the buyer’s package, scale and required contractor role.</li>
-      <li><strong>Technical proof.</strong> ${project?.evidence || 'Relevant acceptance tests and signed handover evidence.'}</li>
-      <li><strong>Document access.</strong> Sales reviews the buyer’s request and checks permission before releasing records.</li>
+      <li><strong>Technical proof.</strong> ${activeProject?.evidence || 'Relevant acceptance tests and signed handover evidence.'}</li>
+      <li><strong>Document access.</strong> Sales checks permission before releasing records to the buyer.</li>
     </ul>
     <p class="prototype-note">Demonstration only. This preview contains sample information and does not transmit a request.</p>
-    <div class="dialog-actions">
-      <button class="button button-dark" data-print>Print demo sheet</button>
-      ${project ? `<button class="button button-outline" data-project="${project.id}">Back to project</button>` : ''}
-    </div>`, opener);
+    <div class="dialog-actions"><button class="button button-dark" data-print>Print demo sheet</button></div>`;
+  dialog.showModal();
+  dialog.querySelector('.close-dialog').focus();
 }
-
-function selectEquipment(id) {
-  const item = components.find(component => component.id === id);
-  if (!item || selected === id) return;
-  selected = id;
-  byId('component-title').textContent = item.name;
-  byId('component-description').textContent = item.description;
-  byId('component-proof').textContent = item.proof;
-  for (const button of document.querySelectorAll('[data-component]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.component === id));
-  }
-}
-
-for (const [index, item] of components.entries()) {
-  const number = String(index + 1).padStart(2, '0');
-  const hotspot = document.createElement('button');
-  hotspot.type = 'button';
-  hotspot.className = 'hotspot';
-  hotspot.slot = `hotspot-${item.id}`;
-  hotspot.dataset.position = item.point;
-  hotspot.dataset.normal = item.normal;
-  hotspot.dataset.component = item.id;
-  hotspot.textContent = number;
-  hotspot.setAttribute('aria-label', `Inspect ${item.name}`);
-  model.append(hotspot);
-  const option = document.createElement('button');
-  option.type = 'button';
-  option.className = 'component-option';
-  option.dataset.component = item.id;
-  option.innerHTML = `<span class="number" aria-hidden="true">${number}</span><span>${item.name}</span>`;
-  componentMenu.append(option);
-}
-
-function selectBySurface(event) {
-  if (!pointerStart || !model.loaded || typeof model.positionAndNormalFromPoint !== 'function') return;
-  const distance = Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y);
-  pointerStart = null;
-  if (distance > 7 || event.target.closest('button')) return;
-  const hit = model.positionAndNormalFromPoint(event.clientX, event.clientY)?.position;
-  if (!hit) return;
-  const { x, y, z } = hit;
-  if (y > 1.78 && z > .36) selectEquipment('controls');
-  else if (y > 1.55) selectEquipment('filter');
-  else if (x > .45 && y > .35 && y < 1.45) selectEquipment('water');
-  else if (y > .9 && y < 1.55) selectEquipment('coil');
-  else if (x < -.36 && y < .68 && y > .24) selectEquipment('drain');
-  else if (y < .74 && y > .24 && Math.abs(x) < .43) selectEquipment('fan');
-}
-
-systemFilter.addEventListener('change', renderProjects);
-deliveryFilter.addEventListener('change', renderProjects);
-byId('clear-filters').addEventListener('click', clearFilters);
-document.querySelector('[data-reset-filters]').addEventListener('click', clearFilters);
-
 document.addEventListener('click', event => {
-  const target = event.target.closest('[data-component],[data-project],[data-qualification],[data-print],[data-explore],.close-dialog');
-  if (!target) return;
-  if (target.matches('[data-component]')) selectEquipment(target.dataset.component);
-  if (target.matches('[data-project]')) showProject(projects.find(project => project.id === target.dataset.project), target);
-  if (target.matches('[data-qualification]')) showPack(projects.find(project => project.id === target.dataset.qualification), target);
-  if (target.matches('[data-print]')) window.print();
-  if (target.matches('[data-explore],.close-dialog')) dialog.close();
+  const button = event.target.closest('[data-qualification],[data-print],.close-dialog');
+  if (!button) return;
+  if (button.matches('[data-qualification]')) showPack(button);
+  if (button.matches('[data-print]')) window.print();
+  if (button.matches('.close-dialog')) dialog.close();
 });
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => dialogOpener?.focus({ preventScroll: true }));
 
-model.addEventListener('load', () => { viewStatus.textContent = '3D model ready'; });
-model.addEventListener('error', () => {
-  viewStatus.textContent = '3D unavailable · use the component list';
-  model.classList.add('viewer-fallback');
-});
-model.addEventListener('pointerdown', event => { pointerStart = { x: event.clientX, y: event.clientY }; });
-model.addEventListener('pointercancel', () => { pointerStart = null; });
-model.addEventListener('click', selectBySurface);
-byId('reset-view').addEventListener('click', () => {
-  model.cameraOrbit = '26deg 70deg 105%';
-  model.cameraTarget = 'auto auto auto';
-  model.fieldOfView = '30deg';
-  model.jumpCameraToGoal?.();
-  selectEquipment('coil');
-});
-
-renderProjects();
-selectEquipment('coil');
+if (grid) setupPortfolio();
+else showProject(activeProject);

@@ -36,7 +36,6 @@ h1,h2,h3{line-height:1.04;letter-spacing:-.055em}
 .hero h1{font-size:clamp(52px,6vw,98px);font-weight:535;line-height:.97;letter-spacing:-.066em;margin-left:-.06em}
 .hero-bottom{display:flex;align-items:start;flex-direction:column;gap:18px;padding-bottom:3px}
 .hero-bottom p{font-size:16px;line-height:1.55;color:#f1f1f1}
-.hero-caption{position:absolute;right:24px;bottom:18px;color:#eaeaea;font:11px var(--mono)}
 .projects{padding-block:82px 75px}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin:0 0 29px}
 .section-heading .eyebrow{margin-bottom:13px}
@@ -98,7 +97,6 @@ model-viewer{display:block;width:100%;height:100%;min-height:inherit;cursor:grab
 .component-option .number{font:11px var(--mono);color:#6a6a6a}
 .hotspot{display:grid;place-items:center;border:1px solid #fff;width:32px;height:32px;border-radius:50%;font:11px var(--mono);color:#1e1e1e;background:#fff;box-shadow:0 0 0 2px #00000026;transition:background .2s}
 .hotspot[aria-pressed=true],.hotspot:hover{background:var(--brand-green);color:#fff}
-.section-note{margin-top:20px;color:#666;font-size:13px}
 footer{background:#fafafa;border-top:1px solid var(--line);padding:27px 0}
 .footer-content{display:flex;align-items:center;justify-content:space-between;gap:25px}
 .footer-content p,.footer-content>a:last-child{color:var(--muted);font-size:14px}
@@ -126,9 +124,8 @@ dialog::backdrop{background:#222222a6}
 .case-facts h3{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
 .case-facts p{color:var(--muted)}
 .dialog-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:23px}
-.pack-list{margin:16px 0;padding-left:23px}
-.pack-list li{margin:8px 0}
-.prototype-note{font-size:14px;background:#f4f4f4;border-left:2px solid #777;padding:10px 14px;margin-top:15px}
+.summary-list{margin:16px 0;padding-left:23px}
+.summary-list li{margin:8px 0}
 @media(max-width:900px){
   :root{--shell:calc(100% - 48px)}
   .masthead nav{gap:18px}
@@ -148,7 +145,6 @@ dialog::backdrop{background:#222222a6}
   .hero h1{font-size:clamp(40px,10vw,65px);margin:0}
   .hero-bottom{gap:13px}
   .hero-bottom p{font-size:15px;max-width:310px}
-  .hero-caption{right:20px;bottom:13px}
   .button{padding-inline:13px;font-size:14px}
   .projects,.explorer{padding-block:41px}
   .filter-bar{align-items:start;flex-direction:column;gap:8px}

@@ -1,48 +1,48 @@
 const projects = [
   {
     id: 'crah-retrofit',
-    title: 'CRAH replacement in a live hall',
+    title: 'CRAH Replacement in an Operating Data Hall',
     type: 'Live retrofit',
     delivery: 'retrofit',
     systems: ['equipment', 'water'],
     image: 'project-crah.webp',
     system: 'CRAH & chilled water', model: 'crah',
-    alt: 'Illustrative CRAH cabinet with its access panel open',
+    alt: 'CRAH cabinet with its access panel open',
     summary: 'Replace perimeter cooling units within an agreed changeover window.',
     role: 'Mechanical installation and commissioning support',
     scope: 'Set the replacement CRAH units, connect chilled-water branches and condensate drains, and coordinate tie-ins with the controls team.',
     constraint: 'Existing racks stay in service during changeover. The operating team approves the sequence and sign-off points.',
-    evidence: 'Approved method statement, unit start-up checks, water-flow readings and signed handover record.'
+    evidence: 'Review the method statement, record unit start-up and water-flow readings, and document handover.'
   },
   {
     id: 'chilled-water-fitout',
-    title: 'Chilled-water distribution fit-out',
+    title: 'Chilled-Water Distribution Fit-Out',
     type: 'New build',
     delivery: 'new',
     systems: ['water'],
     image: 'project-pump.webp',
     system: 'Chilled-water distribution', model: 'pump',
-    alt: 'Illustrative chilled-water piping and pump in a mechanical bay',
+    alt: 'Chilled-water piping and pump in a mechanical bay',
     summary: 'Connect a new data hall cooling package to the facility water loop.',
     role: 'Pipework fabrication and installation',
     scope: 'Install the supply and return headers, branches, isolation valves and equipment connections within the assigned mechanical package.',
     constraint: 'Coordinate pipe routes and maintenance access with cable trays, structure and equipment deliveries.',
-    evidence: 'Approved shop drawings, pressure-test and flushing records, balancing results and an as-built register.'
+    evidence: 'Check shop drawings, pressure-test and flush the pipework, balance the flow, and record the as-built layout.'
   },
   {
     id: 'airflow-upgrade',
-    title: 'Raised-floor airflow upgrade',
+    title: 'Raised-Floor Airflow Upgrade',
     type: 'Live retrofit',
     delivery: 'retrofit',
     systems: ['air', 'equipment'],
     image: 'project-airflow.webp',
     system: 'Raised-floor air distribution', model: 'hall',
-    alt: 'Illustrative data hall with raised-floor grilles in front of server racks',
+    alt: 'Data hall with raised-floor grilles in front of server racks',
     summary: 'Improve air delivery to rack intakes in an operating data hall.',
     role: 'Air distribution installation and testing support',
     scope: 'Reconfigure grille locations, seal bypass paths and check airflow at the rack intake after the change.',
     constraint: 'Keep service access clear and complete changes in the operator’s approved maintenance windows.',
-    evidence: 'Airflow readings, before-and-after rack inlet temperature checks and signed acceptance criteria.'
+    evidence: 'Measure airflow and rack inlet temperatures before and after the work, then verify against the agreed acceptance criteria.'
   }
 ];
 
@@ -133,12 +133,12 @@ function setupPortfolio() {
           <span class="card-type">${project.type}</span>
           <h3 class="card-heading">${project.title}</h3>
           <p class="card-summary">${project.summary}</p>
-          <span class="card-footer">View project</span>
+          <span class="card-footer">View Solution</span>
         </div>
       </a>`).join('');
     previewed = '';
     showPreview(matches[0]);
-    byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'project' : 'projects'}`;
+    byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'solution' : 'solutions'}`;
     byId('empty-projects').hidden = matches.length !== 0;
     byId('clear-filters').hidden = !(system.value || delivery.value);
   }
@@ -160,28 +160,28 @@ function setupPortfolio() {
 function showProject(project) {
   const page = byId('project-content');
   if (!project) {
-    page.innerHTML = '<div class="empty"><h1>Project unavailable</h1><p><a class="text-button" href="./#projects">Back to all projects</a></p></div>';
+    page.innerHTML = '<div class="empty"><h1>Solution unavailable</h1><p><a class="text-button" href="./#projects">View all solutions</a></p></div>';
     return;
   }
   const model = models[project.model];
-  document.title = `${project.title} | Green Cold`;
+  document.title = `${project.title} | PT. Green Cold`;
   page.innerHTML = `
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./#projects">All projects</a><span aria-hidden="true">/</span><span>${project.system}</span></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./#projects">Project Solutions</a><span aria-hidden="true">/</span><span>${project.system}</span></nav>
     <section class="case-hero" aria-labelledby="case-title">
       <div class="case-intro">
-        <p class="eyebrow">${project.type} · Illustrative project</p>
+        <p class="eyebrow">${project.type} · Data Centre Cooling</p>
         <h1 id="case-title">${project.title}</h1>
         <p class="case-summary">${project.summary}</p>
-        <div class="case-actions"><a class="button button-dark" href="#explorer">Explore in 3D</a><button class="button button-outline" data-qualification>Request project pack</button></div>
+        <div class="case-actions"><a class="button button-dark" href="#explorer">Explore in 3D</a><button class="button button-outline" data-technical-summary>Technical Summary</button></div>
       </div>
-      <figure class="case-image"><img src="./assets/${project.image}" alt="${project.alt}" width="900" height="600" fetchpriority="high"><figcaption>Illustrative project imagery</figcaption></figure>
+      <figure class="case-image"><img src="./assets/${project.image}" alt="${project.alt}" width="900" height="600" fetchpriority="high"><figcaption>Reference image</figcaption></figure>
     </section>
     <section class="case-overview" aria-labelledby="overview-heading">
-      <div><p class="eyebrow">Project record</p><h2 id="overview-heading">Scope and evidence.</h2></div>
+      <div><h2 id="overview-heading">Installation &amp; Commissioning</h2></div>
       <div class="case-facts">
-        <div><h3>Example scope</h3><p><strong>${project.role}.</strong> ${project.scope}</p></div>
-        <div><h3>Project constraint</h3><p>${project.constraint}</p></div>
-        <div><h3>Evidence to review</h3><p>${project.evidence}</p></div>
+        <div><h3>Typical Scope</h3><p><strong>${project.role}.</strong> ${project.scope}</p></div>
+        <div><h3>Site Requirements</h3><p>${project.constraint}</p></div>
+        <div><h3>Commissioning Checks</h3><p>${project.evidence}</p></div>
       </div>
     </section>
     <section id="explorer" class="explorer" aria-labelledby="explorer-heading">
@@ -198,11 +198,10 @@ function showProject(project) {
         </div>
         <aside class="viewer-panel" aria-label="Equipment information">
           <p class="eyebrow panel-label">Component explorer</p>
-          <div id="component-detail" aria-live="polite"><h3 id="component-title"></h3><p id="component-description"></p><dl><dt>What to verify</dt><dd id="component-proof"></dd></dl></div>
+          <div id="component-detail" aria-live="polite"><h3 id="component-title"></h3><p id="component-description"></p><dl><dt>Commissioning Checks</dt><dd id="component-proof"></dd></dl></div>
           <div id="component-menu" class="component-menu" aria-label="Select a component"></div>
         </aside>
       </div>
-      <p class="section-note">Illustrative 3D model. Project evidence is reviewed separately.</p>
     </section>`;
   setupViewer(model, project.model);
 }
@@ -273,30 +272,29 @@ function setupViewer(config, modelId) {
   });
 }
 
-function showPack(opener) {
+function showTechnicalSummary(project, opener) {
   dialogOpener = opener;
   dialogBody.innerHTML = `
-    <p class="eyebrow">Prequalification</p><h2 id="dialog-title">Project pack preview</h2>
-    <p>${activeProject?.title || 'Data centre mechanical works'}</p>
-    <ul class="pack-list">
-      <li><strong>Comparable references.</strong> Completed projects matched to the buyer’s package, scale and required contractor role.</li>
-      <li><strong>Technical proof.</strong> ${activeProject?.evidence || 'Relevant acceptance tests and signed handover evidence.'}</li>
-      <li><strong>Document access.</strong> Sales checks permission before releasing records to the buyer.</li>
+    <p class="eyebrow">PT. Green Cold</p><h2 id="dialog-title">Technical Summary</h2>
+    <p><strong>${project.title}</strong></p>
+    <ul class="summary-list">
+      <li><strong>Typical scope.</strong> ${project.scope}</li>
+      <li><strong>Site requirements.</strong> ${project.constraint}</li>
+      <li><strong>Commissioning checks.</strong> ${project.evidence}</li>
     </ul>
-    <p class="prototype-note">Demonstration only. This preview contains sample information and does not transmit a request.</p>
-    <div class="dialog-actions"><button class="button button-dark" data-print>Print demo sheet</button></div>`;
+    <div class="dialog-actions"><a class="button button-dark" href="https://www.green-cold.co.id/contact.html">Contact Us</a><button class="button button-outline" data-print>Print Summary</button></div>`;
   dialog.showModal();
   dialog.querySelector('.close-dialog').focus();
 }
-document.addEventListener('click', event => {
-  const button = event.target.closest('[data-qualification],[data-print],.close-dialog');
-  if (!button) return;
-  if (button.matches('[data-qualification]')) showPack(button);
-  if (button.matches('[data-print]')) window.print();
-  if (button.matches('.close-dialog')) dialog.close();
-});
-dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-dialog.addEventListener('close', () => dialogOpener?.focus({ preventScroll: true }));
-
-if (grid) setupPortfolio();
-else showProject(activeProject);
+if (grid) {
+  setupPortfolio();
+} else {
+  showProject(activeProject);
+  const summaryButton = document.querySelector('[data-technical-summary]');
+  summaryButton?.addEventListener('click', () => showTechnicalSummary(activeProject, summaryButton));
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog || event.target.closest('.close-dialog')) dialog.close();
+    if (event.target.closest('[data-print]')) window.print();
+  });
+  dialog.addEventListener('close', () => dialogOpener?.focus({ preventScroll: true }));
+}

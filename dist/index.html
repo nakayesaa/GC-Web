@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
-<body>
+<body class="portfolio-home">
   <a class="skip" href="#projects">Skip to projects</a>
   <header class="masthead shell">
     <a class="brand" href="./" aria-label="Green Cold home"><span class="brandmark" aria-hidden="true"></span><span>Green Cold<small>MEP engineering</small></span></a>
@@ -19,11 +19,11 @@
   <main id="top">
     <section class="hero shell" aria-labelledby="hero-heading">
       <img class="hero-image" src="./assets/hero.webp" alt="" width="1600" height="1067" fetchpriority="high">
+      <p class="hero-discipline">Mechanical, electrical &amp; plumbing</p>
       <div class="hero-content">
-        <p class="eyebrow">Mechanical · Electrical · Plumbing</p>
         <h1 id="hero-heading">Engineering for<br>critical environments.</h1>
         <div class="hero-bottom">
-          <p>Explore the systems, constraints and evidence behind data centre cooling projects.</p>
+          <p>See the scope, constraints and commissioning evidence behind data centre cooling projects.</p>
           <a class="button button-white" href="#projects">View all projects</a>
         </div>
       </div>
@@ -43,18 +43,29 @@
         </div>
         <p id="result-count" class="result-count" aria-live="polite"></p>
       </div>
-      <div id="project-grid" class="project-grid"></div>
+      <div id="project-browser" class="project-browser">
+        <a id="project-preview" class="project-preview" href="./project.html?id=crah-retrofit">
+          <img id="project-preview-image" src="./assets/project-crah.webp" alt="Illustrative CRAH cabinet with its access panel open" width="1400" height="933">
+          <span class="project-preview-caption"><span id="project-preview-type">Live retrofit</span><strong id="project-preview-title">CRAH replacement in a live hall</strong></span>
+        </a>
+        <div id="project-grid" class="project-grid"></div>
+      </div>
       <p id="empty-projects" class="empty" hidden>No sample projects match these filters. <button class="text-button" data-reset-filters>Clear filters</button></p>
       <p class="section-note">Illustrative records and imagery for the competition prototype.</p>
     </section>
 
     <section id="qualification" class="qualification shell" aria-labelledby="qualification-heading">
-      <div>
+      <div class="qualification-copy">
         <p class="eyebrow">Prequalification</p>
-        <h2 id="qualification-heading">Get the evidence behind the work.</h2>
+        <h2 id="qualification-heading">Get the evidence<br>behind the work.</h2>
         <p>Review the proposed scope and supporting records with sales. Individual documents are released according to client approval.</p>
+        <button class="button button-dark" data-qualification>Request a project pack</button>
       </div>
-      <button class="button button-dark" data-qualification>Request a project pack</button>
+      <dl class="qualification-evidence">
+        <div><dt>Comparable projects</dt><dd>System, scale and contractor role matched to the tender package.</dd></div>
+        <div><dt>Technical proof</dt><dd>Relevant test results, commissioning records and signed handover evidence.</dd></div>
+        <div><dt>Document access</dt><dd>Sales checks client approval before releasing project records.</dd></div>
+      </dl>
     </section>
   </main>
   <footer><div class="shell footer-content"><a class="brand" href="./"><span class="brandmark" aria-hidden="true"></span><span>Green Cold<small>MEP engineering</small></span></a><p>Competition prototype</p><a href="#top">Back to top</a></div></footer>

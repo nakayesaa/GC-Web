@@ -103,14 +103,32 @@ let dialogOpener = null;
 function setupPortfolio() {
   const system = byId('system-filter');
   const delivery = byId('delivery-filter');
+  const browser = byId('project-browser');
+  const preview = byId('project-preview');
+  const image = byId('project-preview-image');
+  let previewed = '';
+
+  function showPreview(project) {
+    if (!project || project.id === previewed) return;
+    previewed = project.id;
+    preview.href = `./project.html?id=${project.id}`;
+    image.src = `./assets/${project.image}`;
+    image.alt = project.alt;
+    byId('project-preview-type').textContent = project.type;
+    byId('project-preview-title').textContent = project.title;
+    for (const link of grid.querySelectorAll('.project')) {
+      link.toggleAttribute('data-preview-active', link.dataset.project === project.id);
+    }
+  }
+
   function render() {
     const matches = projects.filter(project =>
       (!system.value || project.systems.includes(system.value)) &&
       (!delivery.value || project.delivery === delivery.value));
-    grid.dataset.count = matches.length;
+    browser.hidden = !matches.length;
     grid.innerHTML = matches.map(project => `
-      <a class="project" href="./project.html?id=${project.id}">
-        <div class="project-image"><img src="./assets/${project.image}" alt="${project.alt}" width="900" height="600"></div>
+      <a class="project" data-project="${project.id}" href="./project.html?id=${project.id}">
+        <div class="project-image"><img src="./assets/${project.image}" alt="" width="900" height="600" loading="lazy"></div>
         <div class="card-content">
           <span class="card-type">${project.type}</span>
           <h3 class="card-heading">${project.title}</h3>
@@ -118,13 +136,22 @@ function setupPortfolio() {
           <span class="card-footer">View project</span>
         </div>
       </a>`).join('');
+    previewed = '';
+    showPreview(matches[0]);
     byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'project' : 'projects'}`;
     byId('empty-projects').hidden = matches.length !== 0;
     byId('clear-filters').hidden = !(system.value || delivery.value);
   }
+
+  function previewLink(event) {
+    const link = event.target.closest('a[data-project]');
+    if (link) showPreview(projects.find(project => project.id === link.dataset.project));
+  }
   function clear() { system.value = ''; delivery.value = ''; render(); }
   system.addEventListener('change', render);
   delivery.addEventListener('change', render);
+  grid.addEventListener('mouseover', previewLink);
+  grid.addEventListener('focusin', previewLink);
   byId('clear-filters').addEventListener('click', clear);
   document.querySelector('[data-reset-filters]').addEventListener('click', clear);
   render();

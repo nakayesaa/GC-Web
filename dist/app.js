@@ -62,7 +62,7 @@ const components = [
 ];
 
 const models = {
-  crah: { asset: 'crah.glb', title: 'Inside a chilled-water CRAH', alt: 'CRAH cutaway showing coil, fan, filter and water connections', orbit: '26deg 70deg 105%', components },
+  crah: { asset: 'crah-textured.glb', title: 'Inside a chilled-water CRAH', alt: 'CRAH cutaway showing coil, fan, filter and water connections', orbit: '26deg 70deg 105%', components },
   pump: {
     asset: 'pump-skid.glb', title: 'Inside a chilled-water pump skid',
     alt: 'Chilled-water pump with motor, coupling, casing and pressure gauge',
@@ -75,7 +75,7 @@ const models = {
     ]
   },
   hall: {
-    asset: 'data-hall-room.glb', title: 'Airflow inside the data hall',
+    asset: 'data-hall-textured.glb', title: 'Airflow inside the data hall',
     alt: 'Cutaway data centre room with CRAH, server racks, raised floor and overhead cable tray',
     orbit: '20deg 65deg 98%',
     components: [

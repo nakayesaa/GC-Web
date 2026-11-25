@@ -48,23 +48,17 @@ const projects = [
 
 const components = [
   { id: 'coil', name: 'Cooling coil', point: '-.19m 1.29m .25m', normal: '0m .44m .89m',
-    description: 'The chilled-water coil removes heat from the return air. Fins increase the surface area in contact with the airflow.',
-    proof: 'Water inlet and outlet temperatures, balancing readings and functional test records.' },
+    description: 'The chilled-water coil removes heat from the return air. Fins increase the surface area in contact with the airflow.' },
   { id: 'fan', name: 'EC plug fan', point: '-.10m .56m .20m', normal: '0m .62m .78m',
-    description: 'A backward-curved centrifugal impeller moves air through the coil and discharges it toward the raised-floor plenum.',
-    proof: 'Fan rotation, speed command response and measured air volume at the specified static pressure.' },
+    description: 'A backward-curved centrifugal impeller moves air through the coil and discharges it toward the raised-floor plenum.' },
   { id: 'filter', name: 'Air filter', point: '.17m 1.83m .17m', normal: '0m 1m 0m',
-    description: 'A removable cassette traps debris before return air reaches the coil. Pressure taps monitor resistance across the filter.',
-    proof: 'Correct filter grade, accessible cassette and a functional filter differential-pressure alarm.' },
+    description: 'A removable cassette traps debris before return air reaches the coil. Pressure taps monitor resistance across the filter.' },
   { id: 'water', name: 'Chilled-water pipes', point: '.61m .81m .20m', normal: '.70m 0m .70m',
-    description: 'Supply and return pipes connect the coil to the chilled-water loop. A modulating valve controls flow through the unit.',
-    proof: 'Pressure-test records, correct flow direction, valve stroke and the final balanced water flow.' },
+    description: 'Supply and return pipes connect the coil to the chilled-water loop. A modulating valve controls flow through the unit.' },
   { id: 'drain', name: 'Condensate drain', point: '-.47m .37m .25m', normal: '0m 0m 1m',
-    description: 'The pan collects moisture from the coil. The trapped drain carries condensate away from the cabinet.',
-    proof: 'Drain fall, water-retention seal and a witnessed drainage test.' },
+    description: 'The pan collects moisture from the coil. The trapped drain carries condensate away from the cabinet.' },
   { id: 'controls', name: 'Controls & wiring', point: '-.36m 1.88m .44m', normal: '0m 0m 1m',
-    description: 'Unit controls coordinate fan speed, water-valve position and sensor inputs. The front display surfaces status and alarms.',
-    proof: 'Point-to-point checks, controller response and test records for alarms and monitoring.' }
+    description: 'Unit controls coordinate fan speed, water-valve position and sensor inputs. The front display surfaces status and alarms.' }
 ];
 
 const models = {
@@ -74,10 +68,10 @@ const models = {
     alt: 'Chilled-water pump with motor, coupling, casing and pressure gauge',
     orbit: '23deg 62deg 104%',
     components: [
-      { id:'motor', name:'Drive motor', point:'-.42m .40m .10m', normal:'0m .5m 1m', description:'The motor drives the pump shaft. The skid keeps the motor and pump aligned on a shared base.', proof:'Motor nameplate, rotation check and coupling alignment record.' },
-      { id:'coupling', name:'Coupling and guard', point:'-.07m .30m .105m', normal:'0m 0m 1m', description:'The coupling transmits torque while the guard covers the rotating connection.', proof:'Alignment readings, correct installation and guard in place before operation.' },
-      { id:'casing', name:'Pump casing', point:'.23m .35m .145m', normal:'0m 0m 1m', description:'Water enters the end-suction connection and exits at the top discharge. The volute collects flow from the impeller.', proof:'Design duty point, operating flow and differential pressure.' },
-      { id:'gauge', name:'Pressure gauge', point:'.638m .445m .038m', normal:'0m 0m 1m', description:'The gauge measures pressure at this point in the loop. Readings help the team check how the pump operates.', proof:'Instrument calibration and recorded operating pressure.' }
+      { id:'motor', name:'Drive motor', point:'-.42m .40m .10m', normal:'0m .5m 1m', description:'The motor drives the pump shaft. The skid keeps the motor and pump aligned on a shared base.' },
+      { id:'coupling', name:'Coupling and guard', point:'-.07m .30m .105m', normal:'0m 0m 1m', description:'The coupling transmits torque while the guard covers the rotating connection.' },
+      { id:'casing', name:'Pump casing', point:'.23m .35m .145m', normal:'0m 0m 1m', description:'Water enters the end-suction connection and exits at the top discharge. The volute collects flow from the impeller.' },
+      { id:'gauge', name:'Pressure gauge', point:'.638m .445m .038m', normal:'0m 0m 1m', description:'The gauge measures pressure at this point in the loop. Readings help the team check how the pump operates.' }
     ]
   },
   hall: {
@@ -85,10 +79,10 @@ const models = {
     alt: 'Cutaway data hall with CRAH, perforated floor grilles, server rack and pump skid',
     orbit: '18deg 57deg 108%',
     components: [
-      { id:'cr', name:'Downflow CRAH', point:'-3.62m 1.74m .50m', normal:'0m 0m 1m', description:'The CRAH draws in warm return air, cools it through the coil and supplies air below the floor.', proof:'Airflow and functional test records for the cooling unit.' },
-      { id:'grille', name:'Perforated floor grille', point:'-1.85m .364m .96m', normal:'0m 1m 0m', description:'Perforated tiles let supply air rise from the plenum in front of the rack intake.', proof:'Tile locations, measured airflow and checks for unsealed bypass paths.' },
-      { id:'rack', name:'Server rack intake', point:'-1.35m 1.42m .69m', normal:'0m 0m 1m', description:'Servers draw cooler air from the front and exhaust warmer air at the back.', proof:'Rack inlet temperature readings before and after the changes.' },
-      { id:'loop', name:'Chilled-water connection', point:'-2.86m .78m .19m', normal:'0m .5m 1m', description:'The blue and orange pipe runs represent the chilled-water supply and return. The pump circulates water from the plant to the CRAH.', proof:'Equipment and pipework records with the correct flow direction and connections.' }
+      { id:'cr', name:'Downflow CRAH', point:'-3.62m 1.74m .50m', normal:'0m 0m 1m', description:'The CRAH draws in warm return air, cools it through the coil and supplies air below the floor.' },
+      { id:'grille', name:'Perforated floor grille', point:'-1.85m .364m .96m', normal:'0m 1m 0m', description:'Perforated tiles let supply air rise from the plenum in front of the rack intake.' },
+      { id:'rack', name:'Server rack intake', point:'-1.35m 1.42m .69m', normal:'0m 0m 1m', description:'Servers draw cooler air from the front and exhaust warmer air at the back.' },
+      { id:'loop', name:'Chilled-water connection', point:'-2.86m .78m .19m', normal:'0m .5m 1m', description:'The blue and orange pipe runs represent the chilled-water supply and return. The pump circulates water from the plant to the CRAH.' }
     ]
   }
 };
@@ -338,7 +332,7 @@ function showProject(project) {
           <div class="viewer-instructions"><span>Click a point</span><span>Drag to rotate</span><span>Scroll or pinch to zoom</span></div>
         </div>
         <aside class="viewer-panel" aria-label="Equipment information">
-          <div id="component-detail" aria-live="polite"><h3 id="component-title"></h3><p id="component-description"></p><dl><dt>Commissioning Checks</dt><dd id="component-proof"></dd></dl></div>
+          <div id="component-detail" aria-live="polite"><h3 id="component-title"></h3><p id="component-description"></p></div>
           <div id="component-menu" class="component-menu" role="group" aria-label="Select a component"></div>
         </aside>
       </div>`;
@@ -376,7 +370,6 @@ function setupViewer(config, modelId) {
     if (!item) return;
     byId('component-title').textContent = item.name;
     byId('component-description').textContent = item.description;
-    byId('component-proof').textContent = item.proof;
     for (const button of document.querySelectorAll('[data-component]'))
       button.setAttribute('aria-pressed', String(button.dataset.component === id));
   }

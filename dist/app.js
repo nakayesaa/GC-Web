@@ -338,9 +338,8 @@ function showProject(project) {
           <div class="viewer-instructions"><span>Click a point</span><span>Drag to rotate</span><span>Scroll or pinch to zoom</span></div>
         </div>
         <aside class="viewer-panel" aria-label="Equipment information">
-          <p class="eyebrow panel-label">Component explorer</p>
           <div id="component-detail" aria-live="polite"><h3 id="component-title"></h3><p id="component-description"></p><dl><dt>Commissioning Checks</dt><dd id="component-proof"></dd></dl></div>
-          <div id="component-menu" class="component-menu" aria-label="Select a component"></div>
+          <div id="component-menu" class="component-menu" role="group" aria-label="Select a component"></div>
         </aside>
       </div>`;
     setupViewer(model, view === 'equipment' ? project.model : 'room');

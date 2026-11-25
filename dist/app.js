@@ -331,8 +331,8 @@ function showProject(project) {
     if (view === 'interior') {
       byId('viewer-mount').innerHTML = `
         <figure class="interior-render">
-          <a href="./assets/data-hall-interior-render.webp">
-            <img src="./assets/data-hall-interior-render.webp" width="1700" height="1150" alt="Blender render from inside the data hall aisle with the CRAH, raised floor, pipework and server rack">
+          <a href="./assets/data-hall-interior-final.webp">
+            <img src="./assets/data-hall-interior-final.webp" width="1920" height="1300" alt="Blender render from inside the data hall aisle with the CRAH, raised floor, pipework and server rack">
           </a>
         </figure>`;
       return;

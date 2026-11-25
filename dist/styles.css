@@ -310,7 +310,7 @@ dialog::backdrop{background:#222222a6}
 .case-opening-copy p{font-size:clamp(15px,1.5vw,20px)}
 .project-detail-page .explorer{padding-top:30px}
 .project-detail-page .viewer-layout{border-radius:14px}
-.project-detail-page .viewer-stage{background:#edeeec}
+.project-detail-page .viewer-stage{background:radial-gradient(ellipse at 50% 38%,#49545d 0%,#303940 55%,#222a31 100%)}
 .viewer-modes{display:flex;gap:8px;margin-bottom:14px}
 .viewer-modes button{border:1px solid var(--line);border-radius:999px;background:white;padding:8px 15px;color:var(--ink)}
 .viewer-modes button:hover,.viewer-modes button[aria-pressed=true]{background:#ededeb}

@@ -75,9 +75,9 @@ const models = {
     ]
   },
   hall: {
-    asset: 'data-hall.glb', title: 'Airflow inside the data hall',
-    alt: 'Cutaway data hall with CRAH, perforated floor grilles, server rack and pump skid',
-    orbit: '18deg 57deg 108%',
+    asset: 'data-hall-room.glb', title: 'Airflow inside the data hall',
+    alt: 'Cutaway data centre room with CRAH, server racks, raised floor and overhead cable tray',
+    orbit: '20deg 65deg 98%',
     components: [
       { id:'cr', name:'Downflow CRAH', point:'-3.62m 1.74m .50m', normal:'0m 0m 1m', description:'The CRAH draws in warm return air, cools it through the coil and supplies air below the floor.' },
       { id:'grille', name:'Perforated floor grille', point:'-1.85m .364m .96m', normal:'0m 1m 0m', description:'Perforated tiles let supply air rise from the plenum in front of the rack intake.' },

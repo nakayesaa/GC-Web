@@ -311,7 +311,7 @@ dialog::backdrop{background:#222222a6}
 .project-detail-page .explorer{padding-top:30px}
 .project-detail-page .viewer-layout{border-radius:14px}
 .project-detail-page .viewer-stage{background:radial-gradient(ellipse at 50% 38%,#49545d 0%,#303940 55%,#222a31 100%)}
-.viewer-modes{display:flex;gap:8px;margin-bottom:14px}
+.viewer-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .viewer-modes button{border:1px solid var(--line);border-radius:999px;background:white;padding:8px 15px;color:var(--ink)}
 .viewer-modes button:hover,.viewer-modes button[aria-pressed=true]{background:#ededeb}
 .project-scope{border-top:0;padding-block:clamp(28px,4vw,50px) 30px}
@@ -345,3 +345,7 @@ dialog::backdrop{background:#222222a6}
   .related-project-grid{grid-template-columns:1fr}
   .project-gallery-grid{grid-auto-columns:100%}
 }
+
+.interior-render{margin:0;overflow:hidden;border-radius:14px;background:#222a31}
+.interior-render a,.interior-render img{display:block;width:100%}
+.interior-render img{height:auto;max-height:min(76svh,760px);object-fit:contain}

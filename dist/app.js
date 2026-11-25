@@ -62,7 +62,7 @@ const components = [
 ];
 
 const models = {
-  crah: { asset: 'crah-textured.glb', title: 'Inside a chilled-water CRAH', alt: 'CRAH cutaway showing coil, fan, filter and water connections', orbit: '26deg 70deg 105%', components },
+  crah: { asset: 'crah-material-detail.glb', title: 'Inside a chilled-water CRAH', alt: 'CRAH cutaway showing coil, fan, filter and water connections', orbit: '26deg 70deg 105%', components },
   pump: {
     asset: 'pump-skid.glb', title: 'Inside a chilled-water pump skid',
     alt: 'Chilled-water pump with motor, coupling, casing and pressure gauge',
@@ -75,7 +75,7 @@ const models = {
     ]
   },
   hall: {
-    asset: 'data-hall-textured.glb', title: 'Airflow inside the data hall',
+    asset: 'data-hall-material-detail.glb', title: 'Airflow inside the data hall',
     alt: 'Cutaway data centre room with CRAH, server racks, raised floor and overhead cable tray',
     orbit: '20deg 65deg 98%',
     components: [
@@ -283,9 +283,13 @@ function showProject(project) {
     <section id="explorer" class="explorer shell" aria-labelledby="explorer-heading">
       <div class="section-heading">
         <div><h2 id="explorer-heading">${project.model === 'pump' ? 'Mechanical Room' : 'Inside the Data Hall'}</h2></div>
-        <p>Rotate the room and select a numbered point to inspect the equipment.</p>
+        <p id="viewer-help">Rotate the room and select a numbered point to inspect the equipment.</p>
       </div>
-      ${project.model === 'hall' ? '' : '<div class="viewer-modes" role="group" aria-label="3D view"><button type="button" data-view="room" aria-pressed="true">Room View</button><button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button></div>'}
+      <div class="viewer-modes" role="group" aria-label="Model and render views">
+        <button type="button" data-view="room" aria-pressed="true">Room View</button>
+        ${project.model === 'hall' ? '' : '<button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button>'}
+        ${project.model === 'pump' ? '' : '<button type="button" data-view="interior" aria-pressed="false">Interior Render</button>'}
+      </div>
       <div id="viewer-mount"></div>
     </section>
     <section class="project-gallery shell" aria-labelledby="gallery-heading">
@@ -323,6 +327,16 @@ function showProject(project) {
   function showView(view) {
     const model = view === 'room' ? room : equipment;
     for (const mode of modes) mode.setAttribute('aria-pressed', String(mode.dataset.view === view));
+    byId('viewer-help').hidden = view === 'interior';
+    if (view === 'interior') {
+      byId('viewer-mount').innerHTML = `
+        <figure class="interior-render">
+          <a href="./assets/data-hall-interior-render.webp">
+            <img src="./assets/data-hall-interior-render.webp" width="1700" height="1150" alt="Blender render from inside the data hall aisle with the CRAH, raised floor, pipework and server rack">
+          </a>
+        </figure>`;
+      return;
+    }
     byId('viewer-mount').innerHTML = `
       <div class="viewer-layout">
         <div class="viewer-stage">

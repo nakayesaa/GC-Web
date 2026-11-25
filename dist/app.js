@@ -93,6 +93,57 @@ const models = {
   }
 };
 
+const referencePhotos = {
+  "crah": [
+    {
+      "asset": "crac-cabinet",
+      "caption": "Computer room cooling cabinet",
+      "author": "Robert.Harker",
+      "license": "3.0",
+      "file": "CRAC_Cabinet_1.jpg"
+    },
+    {
+      "asset": "crac-panel",
+      "caption": "Cooling cabinet service panel",
+      "author": "Robert.Harker",
+      "license": "3.0",
+      "file": "CRAC_Panel_2.jpg"
+    }
+  ],
+  "pump": [
+    {
+      "asset": "chilled-pumps",
+      "caption": "Chilled-water pumps and fittings",
+      "author": "IanVG",
+      "license": "4.0",
+      "file": "MLC_chiller_pump_replacement-1.jpg"
+    },
+    {
+      "asset": "chiller-plant",
+      "caption": "Mechanical plant piping",
+      "author": "Mbrickn",
+      "license": "4.0",
+      "file": "Chiller_Plant_Interior.jpg"
+    }
+  ],
+  "hall": [
+    {
+      "asset": "rack-aisle",
+      "caption": "Data hall rack aisle",
+      "author": "Robert.Harker",
+      "license": "3.0",
+      "file": "Cabinet_Asile.jpg"
+    },
+    {
+      "asset": "aisle-containment",
+      "caption": "Data centre aisle containment",
+      "author": "CWB Metal",
+      "license": "4.0",
+      "file": "Confinamento_de_data_center.jpg"
+    }
+  ]
+};
+
 const byId = id => document.getElementById(id);
 const grid = byId('project-grid');
 const dialog = byId('dialog');
@@ -178,6 +229,13 @@ function showProject(project) {
         <div class="case-actions"><a class="button button-dark" href="#explorer">Explore in 3D</a><button class="button button-white" data-technical-summary>Technical Summary</button></div>
       </div>
     </section>
+    <dl class="project-facts shell" aria-label="Project information">
+      <div><dt>Services</dt><dd>${project.role}</dd></div>
+      <div><dt>Sector</dt><dd>Data Centres</dd></div>
+      <div><dt>Location</dt><dd>Not specified</dd></div>
+      <div><dt>Client</dt><dd>Not specified</dd></div>
+      <div><dt>Architect</dt><dd>Not specified</dd></div>
+    </dl>
     <section class="case-overview shell project-scope" aria-labelledby="overview-heading">
       <div><h2 id="overview-heading">Installation &amp; Commissioning</h2></div>
       <div class="case-facts">
@@ -193,6 +251,29 @@ function showProject(project) {
       </div>
       ${project.model === 'hall' ? '' : '<div class="viewer-modes" role="group" aria-label="3D view"><button type="button" data-view="room" aria-pressed="true">Room View</button><button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button></div>'}
       <div id="viewer-mount"></div>
+    </section>
+    <section class="project-gallery shell" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Reference Photos</h2>
+      <div class="project-gallery-grid">
+        ${referencePhotos[project.model].map(photo => `
+          <figure>
+            <a href="./assets/reference-${photo.asset}.webp"><img src="./assets/reference-${photo.asset}.webp" alt="${photo.caption}" loading="lazy"></a>
+            <figcaption>${photo.caption}<small>
+              <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file)}">${photo.author}</a> ·
+              <a href="https://creativecommons.org/licenses/by-sa/${photo.license}/">CC BY-SA ${photo.license}</a> · Resized
+            </small></figcaption>
+          </figure>`).join('')}
+      </div>
+    </section>
+    <section class="related-projects shell" aria-labelledby="related-heading">
+      <div class="related-project-heading"><h2 id="related-heading">Related Projects</h2><a class="button button-outline" href="./#projects">All Projects</a></div>
+      <div class="related-project-grid">
+        ${projects.filter(item => item.id !== project.id).map(item => `
+          <a class="project-preview related-project-card" href="./project.html?id=${item.id}">
+            <img src="./assets/${item.image}" alt="" loading="lazy">
+            <span class="project-preview-caption"><strong>${item.title}</strong></span>
+          </a>`).join('')}
+      </div>
     </section>`;
   page.querySelector('.case-opening').prepend(header);
   header.className = 'masthead shell case-opening-nav';

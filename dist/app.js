@@ -108,6 +108,20 @@ const referencePhotos = {
       "author": "Robert.Harker",
       "license": "3.0",
       "file": "CRAC_Panel_2.jpg"
+    },
+    {
+      "asset": "crac-row",
+      "caption": "Row of computer room cooling cabinets",
+      "author": "Robert.Harker",
+      "license": "3.0",
+      "file": "CRAC_Cabinets_2.jpg"
+    },
+    {
+      "asset": "crac-internals",
+      "caption": "Cooling cabinet interior",
+      "author": "Robert.Harker",
+      "license": "3.0",
+      "file": "CRAC_Panel_1.jpg"
     }
   ],
   "pump": [
@@ -124,6 +138,20 @@ const referencePhotos = {
       "author": "Mbrickn",
       "license": "4.0",
       "file": "Chiller_Plant_Interior.jpg"
+    },
+    {
+      "asset": "water-chiller",
+      "caption": "Water-cooled centrifugal chiller",
+      "author": "P199",
+      "license": null,
+      "file": "Chiller.jpg"
+    },
+    {
+      "asset": "heat-pump",
+      "caption": "Chiller and heat pump assembly",
+      "author": "Winfried Recker",
+      "license": "3.0",
+      "file": "Chiller_and_Heat_Pump.jpg"
     }
   ],
   "hall": [
@@ -140,6 +168,20 @@ const referencePhotos = {
       "author": "CWB Metal",
       "license": "4.0",
       "file": "Confinamento_de_data_center.jpg"
+    },
+    {
+      "asset": "network-aisle",
+      "caption": "Equipment aisle in a data centre",
+      "author": "Robert.Harker",
+      "license": "3.0",
+      "file": "Network_Aisle_Front.jpg"
+    },
+    {
+      "asset": "raised-floor",
+      "caption": "Raised-floor service space beneath equipment racks",
+      "author": "Robert.Harker",
+      "license": "3.0",
+      "file": "Under_Floor_Cable_Runs_Rack.jpg"
     }
   ]
 };
@@ -253,14 +295,20 @@ function showProject(project) {
       <div id="viewer-mount"></div>
     </section>
     <section class="project-gallery shell" aria-labelledby="gallery-heading">
-      <h2 id="gallery-heading">Reference Photos</h2>
-      <div class="project-gallery-grid">
+      <div class="related-project-heading">
+        <h2 id="gallery-heading">Reference Photos</h2>
+        <div class="gallery-controls" aria-label="Photo navigation">
+          <button class="button button-outline" id="gallery-previous" type="button" aria-controls="project-photos" disabled>Previous</button>
+          <button class="button button-outline" id="gallery-next" type="button" aria-controls="project-photos">Next</button>
+        </div>
+      </div>
+      <div class="project-gallery-grid" id="project-photos" role="region" aria-labelledby="gallery-heading" tabindex="0">
         ${referencePhotos[project.model].map(photo => `
           <figure>
             <a href="./assets/reference-${photo.asset}.webp"><img src="./assets/reference-${photo.asset}.webp" alt="${photo.caption}" loading="lazy"></a>
             <figcaption>${photo.caption}<small>
               <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file)}">${photo.author}</a> ·
-              <a href="https://creativecommons.org/licenses/by-sa/${photo.license}/">CC BY-SA ${photo.license}</a> · Resized
+              ${photo.license ? `<a href="https://creativecommons.org/licenses/by-sa/${photo.license}/">CC BY-SA ${photo.license}</a>` : 'Public domain'} · Resized
             </small></figcaption>
           </figure>`).join('')}
       </div>
@@ -301,6 +349,22 @@ function showProject(project) {
     if (mode.getAttribute('aria-pressed') !== 'true') showView(mode.dataset.view);
   });
   showView('room');
+  setupPhotoCarousel();
+}
+
+function setupPhotoCarousel() {
+  const track = byId('project-photos');
+  const previous = byId('gallery-previous');
+  const next = byId('gallery-next');
+  const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
+  function updateControls() {
+    previous.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+  }
+  previous.addEventListener('click', () => track.scrollBy({ left: -step() }));
+  next.addEventListener('click', () => track.scrollBy({ left: step() }));
+  track.addEventListener('scroll', updateControls, { passive: true });
+  new ResizeObserver(updateControls).observe(track);
 }
 
 function setupViewer(config, modelId) {

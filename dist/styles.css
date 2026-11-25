@@ -314,14 +314,13 @@ dialog::backdrop{background:#222222a6}
 .case-opening-copy{max-width:960px}
 .case-opening-copy h1{font-size:clamp(42px,6.15vw,92px);margin:14px 0 17px;text-wrap:balance}
 .case-opening-copy p{font-size:clamp(15px,1.5vw,20px)}
-.case-opening-copy p:first-child{font:13px var(--mono);text-transform:uppercase;letter-spacing:.05em}
-.project-detail-page .explorer{border:0}
+.project-detail-page .explorer{padding-top:30px}
 .project-detail-page .viewer-layout{border-radius:14px}
 .project-detail-page .viewer-stage{background:#edeeec}
 .viewer-modes{display:flex;gap:8px;margin-bottom:14px}
 .viewer-modes button{border:1px solid var(--line);border-radius:999px;background:white;padding:8px 15px;color:var(--ink)}
 .viewer-modes button:hover,.viewer-modes button[aria-pressed=true]{background:#ededeb}
-.project-scope{padding-bottom:55px}
+.project-scope{border-top:0;padding-block:clamp(28px,4vw,50px) 30px}
 @media(max-width:690px){
   .hero.case-opening{min-height:480px;padding-inline:18px}
   .case-opening-nav .brand img{width:100px}

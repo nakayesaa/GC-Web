@@ -163,35 +163,48 @@ function showProject(project) {
     page.innerHTML = '<div class="empty"><h1>Solution unavailable</h1><p><a class="text-button" href="./#projects">View all solutions</a></p></div>';
     return;
   }
-  const model = models[project.model];
+  const equipment = models[project.model];
+  const room = project.model === 'pump'
+    ? { ...equipment, asset: 'pump-mechanical-room.glb', orbit: '19deg 59deg 108%', alt: 'Chilled-water pump skid and pipe headers in a cutaway mechanical room' }
+    : models.hall;
+  const header = document.querySelector('.masthead');
   document.title = `${project.title} | PT. Green Cold`;
   page.innerHTML = `
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./#projects">Project Solutions</a><span aria-hidden="true">/</span><span>${project.system}</span></nav>
-    <section class="case-hero" aria-labelledby="case-title">
-      <div class="case-intro">
-        <p class="eyebrow">${project.type} · Data Centre Cooling</p>
+    <section class="hero case-opening" aria-labelledby="case-title">
+      <img class="hero-image" src="./assets/${project.image}" alt="" fetchpriority="high">
+      <div class="case-opening-copy">
+        <p>${project.type} · Data Centre Cooling</p>
         <h1 id="case-title">${project.title}</h1>
-        <p class="case-summary">${project.summary}</p>
-        <div class="case-actions"><a class="button button-dark" href="#explorer">Explore in 3D</a><button class="button button-outline" data-technical-summary>Technical Summary</button></div>
+        <p>${project.summary}</p>
+        <div class="case-actions"><a class="button button-dark" href="#explorer">Explore in 3D</a><button class="button button-white" data-technical-summary>Technical Summary</button></div>
       </div>
-      <figure class="case-image"><img src="./assets/${project.image}" alt="${project.alt}" width="900" height="600" fetchpriority="high"><figcaption>Reference image</figcaption></figure>
     </section>
-    <section class="case-overview" aria-labelledby="overview-heading">
+    <section id="explorer" class="explorer shell" aria-labelledby="explorer-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">Interactive 3D</p><h2 id="explorer-heading">${project.model === 'pump' ? 'Mechanical Room' : 'Inside the Data Hall'}</h2></div>
+        <p>Rotate the room and select a numbered point to inspect the equipment.</p>
+      </div>
+      ${project.model === 'hall' ? '' : '<div class="viewer-modes" role="group" aria-label="3D view"><button type="button" data-view="room" aria-pressed="true">Room View</button><button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button></div>'}
+      <div id="viewer-mount"></div>
+    </section>
+    <section class="case-overview shell project-scope" aria-labelledby="overview-heading">
       <div><h2 id="overview-heading">Installation &amp; Commissioning</h2></div>
       <div class="case-facts">
         <div><h3>Typical Scope</h3><p><strong>${project.role}.</strong> ${project.scope}</p></div>
         <div><h3>Site Requirements</h3><p>${project.constraint}</p></div>
         <div><h3>Commissioning Checks</h3><p>${project.evidence}</p></div>
       </div>
-    </section>
-    <section id="explorer" class="explorer" aria-labelledby="explorer-heading">
-      <div class="section-heading">
-        <div><p class="eyebrow">Interactive system view</p><h2 id="explorer-heading">${model.title}.</h2></div>
-        <p>Rotate the model and select a point to see what each component does and how the team checks it.</p>
-      </div>
+    </section>`;
+  page.querySelector('.case-opening').prepend(header);
+  header.className = 'masthead shell case-opening-nav';
+  const modes = page.querySelectorAll('[data-view]');
+  function showView(view) {
+    const model = view === 'room' ? room : equipment;
+    for (const mode of modes) mode.setAttribute('aria-pressed', String(mode.dataset.view === view));
+    byId('viewer-mount').innerHTML = `
       <div class="viewer-layout">
         <div class="viewer-stage">
-          <model-viewer id="equipment-model" src="./assets/${model.asset}" alt="${model.alt}" camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="${model.orbit}" field-of-view="30deg" min-camera-orbit="auto 32deg 65%" max-camera-orbit="auto 115deg 170%" exposure="1.15" shadow-intensity=".4" loading="eager" poster="./assets/${project.model === 'crah' ? 'crah-poster.webp' : project.image}"></model-viewer>
+          <model-viewer id="equipment-model" src="./assets/${model.asset}" alt="${model.alt}" camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="${model.orbit}" field-of-view="30deg" min-camera-orbit="auto 32deg 65%" max-camera-orbit="auto 115deg 170%" exposure="1.15" shadow-intensity=".4" loading="eager" poster="./assets/${view === 'equipment' && project.model === 'crah' ? 'crah-poster.webp' : project.image}"></model-viewer>
           <div class="viewer-status"><span class="live-dot"></span><span id="viewer-status">Loading 3D model</span></div>
           <button id="reset-view" class="viewer-reset" type="button">Reset view</button>
           <div class="viewer-instructions"><span>Click a point</span><span>Drag to rotate</span><span>Scroll or pinch to zoom</span></div>
@@ -201,9 +214,13 @@ function showProject(project) {
           <div id="component-detail" aria-live="polite"><h3 id="component-title"></h3><p id="component-description"></p><dl><dt>Commissioning Checks</dt><dd id="component-proof"></dd></dl></div>
           <div id="component-menu" class="component-menu" aria-label="Select a component"></div>
         </aside>
-      </div>
-    </section>`;
-  setupViewer(model, project.model);
+      </div>`;
+    setupViewer(model, view === 'equipment' ? project.model : 'room');
+  }
+  for (const mode of modes) mode.addEventListener('click', () => {
+    if (mode.getAttribute('aria-pressed') !== 'true') showView(mode.dataset.view);
+  });
+  showView('room');
 }
 
 function setupViewer(config, modelId) {

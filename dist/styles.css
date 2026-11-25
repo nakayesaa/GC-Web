@@ -301,3 +301,29 @@ dialog::backdrop{background:#222222a6}
   .dialog-content{padding:0}
 }
 .explorer h2{text-wrap:balance}
+
+.hero.case-opening{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:48px;min-height:clamp(500px,77svh,760px);padding:12px var(--hero-inset) clamp(26px,5vw,64px)}
+.case-opening .hero-image{object-position:center}
+.case-opening::after{background:linear-gradient(180deg,#13191dbb,transparent 32%),linear-gradient(0deg,#0b1118ed,#0b11182e 80%)}
+.case-opening-nav{width:100%;margin:0}
+.case-opening-nav .brand{background:#fff;border-radius:8px;padding:5px 8px}
+.case-opening-nav nav a:hover{color:#fff;text-decoration:underline}
+.case-opening-nav .nav-action{color:#fff;border-color:#ffffff80}
+.case-opening-nav .nav-action:hover{color:var(--brand-green)}
+.case-opening a:focus-visible,.case-opening button:focus-visible{outline-color:#fff}
+.case-opening-copy{max-width:960px}
+.case-opening-copy h1{font-size:clamp(42px,6.15vw,92px);margin:14px 0 17px;text-wrap:balance}
+.case-opening-copy p{font-size:clamp(15px,1.5vw,20px)}
+.case-opening-copy p:first-child{font:13px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.project-detail-page .explorer{border:0}
+.project-detail-page .viewer-layout{border-radius:14px}
+.project-detail-page .viewer-stage{background:#edeeec}
+.viewer-modes{display:flex;gap:8px;margin-bottom:14px}
+.viewer-modes button{border:1px solid var(--line);border-radius:999px;background:white;padding:8px 15px;color:var(--ink)}
+.viewer-modes button:hover,.viewer-modes button[aria-pressed=true]{background:#ededeb}
+.project-scope{padding-bottom:55px}
+@media(max-width:690px){
+  .hero.case-opening{min-height:480px;padding-inline:18px}
+  .case-opening-nav .brand img{width:100px}
+  .case-opening-nav nav{gap:8px;font-size:13px}
+}

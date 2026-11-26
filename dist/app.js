@@ -104,6 +104,19 @@ const models = {
   }
 };
 
+const electricalRoom = {
+    asset: 'electrical-fitout.glb',
+    alt: 'Electrical room with low-voltage switchgear, busduct, MCC and cable ladders',
+    orbit: '24deg 57deg 105%',
+    heading: 'Inside the Electrical Room',
+    components: [
+      { id: 'switchgear', name: 'Low-voltage switchgear', point: '-.61m 1.9m -10.01m', normal: '0m 0m 1m', description: 'The main lineup receives incoming power and distributes it through protected outgoing feeders.' },
+      { id: 'mcc', name: 'Motor control centre', point: '-4.61m 1.66m -5m', normal: '1m 0m 0m', description: 'The MCC groups controls and protective devices for the room’s motor feeders.' },
+      { id: 'ladder', name: 'Overhead cable ladder', point: '2.48m 4.09m -6.33m', normal: '1m 1m 0m', description: 'The ladder carries feeders above the access aisle and supports the cable runs along their route.' },
+      { id: 'busduct', name: 'Busduct', point: '-.9m 3.53m -12.36m', normal: '0m 1m 0m', description: 'The enclosed busbars provide a compact route for distributing electrical power.' }
+    ]
+};
+
 const cleanroomRoom = {
     asset: 'cleanroom-fitout.glb',
     alt: 'Cleanroom cutaway with fan filter units, airlock, air returns and ESD workstations',
@@ -245,7 +258,7 @@ function showProject(project) {
   const equipment = models[project.model];
   const isCrah = project.model === 'crah';
   const isElectrical = project.model === 'electrical';
-  const room = isCrah ? models.hall : isElectrical ? null : cleanroomRoom;
+  const room = isCrah ? models.hall : isElectrical ? electricalRoom : cleanroomRoom;
   const header = document.querySelector('.masthead');
   document.title = `${project.title} | PT. Green Cold`;
   page.innerHTML = `
@@ -281,8 +294,9 @@ function showProject(project) {
         <button type="button" data-view="room" aria-pressed="true">Room View</button>
         <button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button>
         <button type="button" data-view="interior" aria-pressed="false">Interior Render</button>
-      </div>` : isElectrical ? `<div class="viewer-modes" role="group" aria-label="Equipment views">
-        <button type="button" data-view="equipment" aria-pressed="true">Equipment Close-up</button>
+      </div>` : isElectrical ? `<div class="viewer-modes" role="group" aria-label="Room and equipment views">
+        <button type="button" data-view="room" aria-pressed="true">Room View</button>
+        <button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button>
         <button type="button" data-view="pair" aria-pressed="false">Switchgear &amp; MCC</button>
       </div>` : `<div class="viewer-modes" role="group" aria-label="Room and equipment views">
         <button type="button" data-view="room" aria-pressed="true">Room View</button>

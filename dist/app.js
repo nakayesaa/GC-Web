@@ -16,7 +16,7 @@ const projects = [
   },
   {
     id: 'chilled-water-fitout',
-    unpublished: true,
+    previewOnly: true,
     title: 'Chilled-Water Distribution Fit-Out',
     type: 'New build',
     delivery: 'new',
@@ -32,7 +32,7 @@ const projects = [
   },
   {
     id: 'airflow-upgrade',
-    unpublished: true,
+    previewOnly: true,
     title: 'Raised-Floor Airflow Upgrade',
     type: 'Live retrofit',
     delivery: 'retrofit',
@@ -46,7 +46,7 @@ const projects = [
     constraint: 'Keep service access clear and complete changes in the operator’s approved maintenance windows.',
     evidence: 'Measure airflow and rack inlet temperatures before and after the work, then verify against the agreed acceptance criteria.'
   }
-].filter(project => !project.unpublished);
+];
 
 const components = [
   { id: 'coil', name: 'Cooling coil', point: '-.19m 1.29m .25m', normal: '0m .44m .89m',
@@ -186,7 +186,7 @@ const byId = id => document.getElementById(id);
 const grid = byId('project-grid');
 const dialog = byId('dialog');
 const dialogBody = byId('dialog-body');
-const activeProject = projects.find(project => project.id === new URLSearchParams(location.search).get('id'));
+const activeProject = projects.find(project => !project.previewOnly && project.id === new URLSearchParams(location.search).get('id'));
 let dialogOpener = null;
 
 function setupPortfolio() {
@@ -200,7 +200,8 @@ function setupPortfolio() {
   function showPreview(project) {
     if (!project || project.id === previewed) return;
     previewed = project.id;
-    preview.href = `./project.html?id=${project.id}`;
+    if (project.previewOnly) preview.removeAttribute('href');
+    else preview.href = `./project.html?id=${project.id}`;
     image.src = `./assets/${project.image}`;
     image.alt = project.alt;
     byId('project-preview-type').textContent = project.type;
@@ -215,16 +216,20 @@ function setupPortfolio() {
       (!system.value || project.systems.includes(system.value)) &&
       (!delivery.value || project.delivery === delivery.value));
     browser.hidden = !matches.length;
-    grid.innerHTML = matches.map(project => `
-      <a class="project" data-project="${project.id}" href="./project.html?id=${project.id}">
-        <div class="project-image"><img src="./assets/${project.image}" alt="" width="900" height="600" loading="lazy"></div>
-        <div class="card-content">
+    grid.innerHTML = matches.map(project => {
+      const tag = project.previewOnly ? 'button' : 'a';
+      const action = project.previewOnly ? 'type="button"' : `href="./project.html?id=${project.id}"`;
+      return `
+      <${tag} class="project" data-project="${project.id}" ${action}>
+        <span class="project-image"><img src="./assets/${project.image}" alt="" width="900" height="600" loading="lazy"></span>
+        <span class="card-content">
           <span class="card-type">${project.type}</span>
-          <h3 class="card-heading">${project.title}</h3>
-          <p class="card-summary">${project.summary}</p>
-          <span class="card-footer">View Solution</span>
-        </div>
-      </a>`).join('');
+          <span class="card-heading">${project.title}</span>
+          <span class="card-summary">${project.summary}</span>
+          ${project.previewOnly ? '' : '<span class="card-footer">View Solution</span>'}
+        </span>
+      </${tag}>`;
+    }).join('');
     previewed = '';
     showPreview(matches[0]);
     byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'solution' : 'solutions'}`;
@@ -233,7 +238,7 @@ function setupPortfolio() {
   }
 
   function previewLink(event) {
-    const link = event.target.closest('a[data-project]');
+    const link = event.target.closest('[data-project]');
     if (link) showPreview(projects.find(project => project.id === link.dataset.project));
   }
   function clear() { system.value = ''; delivery.value = ''; render(); }
@@ -241,6 +246,7 @@ function setupPortfolio() {
   delivery.addEventListener('change', render);
   grid.addEventListener('mouseover', previewLink);
   grid.addEventListener('focusin', previewLink);
+  grid.addEventListener('click', previewLink);
   byId('clear-filters').addEventListener('click', clear);
   document.querySelector('[data-reset-filters]').addEventListener('click', clear);
   render();
@@ -317,10 +323,10 @@ function showProject(project) {
       <div class="related-project-heading"><h2 id="related-heading">Related Projects</h2><a class="button button-outline" href="./#projects">All Projects</a></div>
       <div class="related-project-grid">
         ${projects.filter(item => item.id !== project.id).map(item => `
-          <a class="project-preview related-project-card" href="./project.html?id=${item.id}">
+          <div class="project-preview related-project-card">
             <img src="./assets/${item.image}" alt="" loading="lazy">
             <span class="project-preview-caption"><strong>${item.title}</strong></span>
-          </a>`).join('')}
+          </div>`).join('')}
       </div>
     </section>` : ''}`;
   page.querySelector('.case-opening').prepend(header);

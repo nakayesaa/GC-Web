@@ -15,36 +15,36 @@ const projects = [
     evidence: 'Review the method statement, record unit start-up and water-flow readings, and document handover.'
   },
   {
-    id: 'chilled-water-fitout',
-    previewOnly: true,
-    title: 'Chilled-Water Distribution Fit-Out',
+    id: 'electrical-fitout',
+    title: 'Data Centre Electrical Distribution Fit-Out',
     type: 'New build',
     delivery: 'new',
-    systems: ['water'],
-    image: 'project-pump.webp',
-    system: 'Chilled-water distribution', model: 'pump',
-    alt: 'Chilled-water piping and pump in a mechanical bay',
-    summary: 'Connect a new data hall cooling package to the facility water loop.',
-    role: 'Pipework fabrication and installation',
-    scope: 'Install the supply and return headers, branches, isolation valves and equipment connections within the assigned mechanical package.',
-    constraint: 'Coordinate pipe routes and maintenance access with cable trays, structure and equipment deliveries.',
-    evidence: 'Check shop drawings, pressure-test and flush the pipework, balance the flow, and record the as-built layout.'
+    systems: ['electrical'],
+    image: 'electrical-fitout-preview.png',
+    sector: 'Data Centres',
+    model: 'electrical',
+    alt: 'Switchgear room with distribution cabinets and overhead cable ladders',
+    summary: 'Install low-voltage switchgear and route feeders through a dedicated electrical room.',
+    role: 'Electrical installation and commissioning support',
+    scope: 'Set the switchgear and feeder cabinets, install busduct and cable ladders, and terminate and label the distribution circuits.',
+    constraint: 'Coordinate overhead routing with other services and keep cabinet access and service clearances open.',
+    evidence: 'Review inspection records, circuit identification, continuity and insulation test results before handover.'
   },
   {
-    id: 'airflow-upgrade',
-    previewOnly: true,
-    title: 'Raised-Floor Airflow Upgrade',
-    type: 'Live retrofit',
-    delivery: 'retrofit',
-    systems: ['air', 'equipment'],
-    image: 'project-airflow.webp',
-    system: 'Raised-floor air distribution', model: 'hall',
-    alt: 'Data hall with raised-floor grilles in front of server racks',
-    summary: 'Improve air delivery to rack intakes in an operating data hall.',
-    role: 'Air distribution installation and testing support',
-    scope: 'Reconfigure grille locations, seal bypass paths and check airflow at the rack intake after the change.',
-    constraint: 'Keep service access clear and complete changes in the operator’s approved maintenance windows.',
-    evidence: 'Measure airflow and rack inlet temperatures before and after the work, then verify against the agreed acceptance criteria.'
+    id: 'cleanroom-fitout',
+    title: 'Electronics Manufacturing Cleanroom Fit-Out',
+    type: 'New build',
+    delivery: 'new',
+    systems: ['cleanroom'],
+    image: 'cleanroom-fitout-preview.png',
+    sector: 'Electronics Manufacturing',
+    model: 'cleanroom',
+    alt: 'Electronics cleanroom with ceiling filters, glazed partitions and assembly workstations',
+    summary: 'Fit out a controlled production area with filtered supply air, sealed partitions and an airlock.',
+    role: 'Cleanroom installation and commissioning support',
+    scope: 'Fit sealed panels and glazed partitions, install airlock doors, fan filter units and return grilles, and coordinate the ESD workstations.',
+    constraint: 'Coordinate the filter grid with lights and ductwork, maintain service access and seal interfaces around penetrations.',
+    evidence: 'Review airflow, room pressure and particle count records against the project acceptance criteria.'
   }
 ];
 
@@ -65,15 +65,32 @@ const components = [
 
 const models = {
   crah: { asset: 'crah-material-detail.glb', title: 'Inside a chilled-water CRAH', alt: 'CRAH cutaway showing coil, fan, filter and water connections', orbit: '26deg 70deg 105%', components },
-  pump: {
-    asset: 'pump-skid.glb', title: 'Inside a chilled-water pump skid',
-    alt: 'Chilled-water pump with motor, coupling, casing and pressure gauge',
-    orbit: '23deg 62deg 104%',
+
+  electrical: {
+    asset: 'electrical-fitout.glb',
+    alt: 'Electrical room with low-voltage switchgear, busduct, MCC and cable ladders',
+    orbit: '24deg 57deg 105%',
+    closeOrbit: '16deg 71deg 51%',
+    heading: 'Inside the Electrical Room',
     components: [
-      { id:'motor', name:'Drive motor', point:'-.42m .40m .10m', normal:'0m .5m 1m', description:'The motor drives the pump shaft. The skid keeps the motor and pump aligned on a shared base.' },
-      { id:'coupling', name:'Coupling and guard', point:'-.07m .30m .105m', normal:'0m 0m 1m', description:'The coupling transmits torque while the guard covers the rotating connection.' },
-      { id:'casing', name:'Pump casing', point:'.23m .35m .145m', normal:'0m 0m 1m', description:'Water enters the end-suction connection and exits at the top discharge. The volute collects flow from the impeller.' },
-      { id:'gauge', name:'Pressure gauge', point:'.638m .445m .038m', normal:'0m 0m 1m', description:'The gauge measures pressure at this point in the loop. Readings help the team check how the pump operates.' }
+      { id: 'switchgear', name: 'Low-voltage switchgear', point: '-.61m 1.9m -10.01m', normal: '0m 0m 1m', description: 'The main lineup receives incoming power and distributes it through protected outgoing feeders.' },
+      { id: 'mcc', name: 'Motor control centre', point: '-4.61m 1.66m -5m', normal: '1m 0m 0m', description: 'The MCC groups controls and protective devices for the room’s motor feeders.' },
+      { id: 'ladder', name: 'Overhead cable ladder', point: '2.48m 4.09m -6.33m', normal: '1m 1m 0m', description: 'The ladder carries feeders above the access aisle and supports the cable runs along their route.' },
+      { id: 'busduct', name: 'Busduct', point: '-.9m 3.53m -12.36m', normal: '0m 1m 0m', description: 'The enclosed busbars provide a compact route for distributing electrical power.' }
+    ]
+  },
+  cleanroom: {
+    asset: 'cleanroom-fitout.glb',
+    alt: 'Cleanroom cutaway with fan filter units, airlock, air returns and ESD workstations',
+    orbit: '22deg 57deg 106%',
+    closeOrbit: '12deg 72deg 50%',
+    heading: 'Inside the Cleanroom',
+    components: [
+      { id: 'airlock', name: 'Airlock door', point: '2.25m 1.65m -9.29m', normal: '0m 0m 1m', description: 'The airlock controls the transition between adjacent areas and limits air exchange at the entrance.' },
+      { id: 'ffu', name: 'Fan filter unit', point: '-3.6m 4.83m -1.35m', normal: '0m 1m 0m', description: 'The ceiling-mounted fan filter unit supplies filtered air to the production zone.' },
+      { id: 'pressure', name: 'Room pressure monitor', point: '5.25m 1.63m -9.21m', normal: '0m 0m 1m', description: 'The monitor displays the pressure difference used to check airflow direction between adjoining areas.' },
+      { id: 'bench', name: 'ESD workstation', point: '-1.5m 1.04m -3.1m', normal: '0m 1m 0m', description: 'The work surface supports handling and assembly of static-sensitive electronic components.' },
+      { id: 'return', name: 'Low-level return grille', point: '-6.61m .65m -4m', normal: '1m 0m 0m', description: 'The grille provides a return path from the occupied zone back to the air handling system.' }
     ]
   },
   hall: {
@@ -120,65 +137,15 @@ const referencePhotos = {
       "file": "CRAC_Panel_1.jpg"
     }
   ],
-  "pump": [
-    {
-      "asset": "chilled-pumps",
-      "caption": "Chilled-water pumps and fittings",
-      "author": "IanVG",
-      "license": "4.0",
-      "file": "MLC_chiller_pump_replacement-1.jpg"
-    },
-    {
-      "asset": "chiller-plant",
-      "caption": "Mechanical plant piping",
-      "author": "Mbrickn",
-      "license": "4.0",
-      "file": "Chiller_Plant_Interior.jpg"
-    },
-    {
-      "asset": "water-chiller",
-      "caption": "Water-cooled centrifugal chiller",
-      "author": "P199",
-      "license": null,
-      "file": "Chiller.jpg"
-    },
-    {
-      "asset": "heat-pump",
-      "caption": "Chiller and heat pump assembly",
-      "author": "Winfried Recker",
-      "license": "3.0",
-      "file": "Chiller_and_Heat_Pump.jpg"
-    }
+  electrical: [
+    { image: 'electrical-fitout-preview.png', caption: 'Switchgear room' },
+    { image: 'electrical-fitout-overview.png', caption: 'Distribution and overhead routing' },
+    { image: 'electrical-fitout-detail.png', caption: 'Switchgear and feeder cabinets' }
   ],
-  "hall": [
-    {
-      "asset": "rack-aisle",
-      "caption": "Data hall rack aisle",
-      "author": "Robert.Harker",
-      "license": "3.0",
-      "file": "Cabinet_Asile.jpg"
-    },
-    {
-      "asset": "aisle-containment",
-      "caption": "Data centre aisle containment",
-      "author": "CWB Metal",
-      "license": "4.0",
-      "file": "Confinamento_de_data_center.jpg"
-    },
-    {
-      "asset": "network-aisle",
-      "caption": "Equipment aisle in a data centre",
-      "author": "Robert.Harker",
-      "license": "3.0",
-      "file": "Network_Aisle_Front.jpg"
-    },
-    {
-      "asset": "raised-floor",
-      "caption": "Raised-floor service space beneath equipment racks",
-      "author": "Robert.Harker",
-      "license": "3.0",
-      "file": "Under_Floor_Cable_Runs_Rack.jpg"
-    }
+  cleanroom: [
+    { image: 'cleanroom-fitout-preview.png', caption: 'Cleanroom production area' },
+    { image: 'cleanroom-fitout-overview.png', caption: 'Ceiling grid and duct routing' },
+    { image: 'cleanroom-fitout-detail.png', caption: 'Cleanroom workstations and partitions' }
   ]
 };
 
@@ -186,7 +153,7 @@ const byId = id => document.getElementById(id);
 const grid = byId('project-grid');
 const dialog = byId('dialog');
 const dialogBody = byId('dialog-body');
-const activeProject = projects.find(project => !project.previewOnly && project.id === new URLSearchParams(location.search).get('id'));
+const activeProject = projects.find(project => project.id === new URLSearchParams(location.search).get('id'));
 let dialogOpener = null;
 
 function setupPortfolio() {
@@ -200,8 +167,7 @@ function setupPortfolio() {
   function showPreview(project) {
     if (!project || project.id === previewed) return;
     previewed = project.id;
-    if (project.previewOnly) preview.removeAttribute('href');
-    else preview.href = `./project.html?id=${project.id}`;
+    preview.href = `./project.html?id=${project.id}`;
     image.src = `./assets/${project.image}`;
     image.alt = project.alt;
     byId('project-preview-type').textContent = project.type;
@@ -216,20 +182,16 @@ function setupPortfolio() {
       (!system.value || project.systems.includes(system.value)) &&
       (!delivery.value || project.delivery === delivery.value));
     browser.hidden = !matches.length;
-    grid.innerHTML = matches.map(project => {
-      const tag = project.previewOnly ? 'button' : 'a';
-      const action = project.previewOnly ? 'type="button"' : `href="./project.html?id=${project.id}"`;
-      return `
-      <${tag} class="project" data-project="${project.id}" ${action}>
+    grid.innerHTML = matches.map(project => `
+      <a class="project" data-project="${project.id}" href="./project.html?id=${project.id}">
         <span class="project-image"><img src="./assets/${project.image}" alt="" width="900" height="600" loading="lazy"></span>
         <span class="card-content">
           <span class="card-type">${project.type}</span>
           <span class="card-heading">${project.title}</span>
           <span class="card-summary">${project.summary}</span>
-          ${project.previewOnly ? '' : '<span class="card-footer">View Solution</span>'}
+          <span class="card-footer">View Solution</span>
         </span>
-      </${tag}>`;
-    }).join('');
+      </a>`).join('');
     previewed = '';
     showPreview(matches[0]);
     byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'solution' : 'solutions'}`;
@@ -247,13 +209,6 @@ function setupPortfolio() {
   grid.addEventListener('mouseover', previewLink);
   grid.addEventListener('focusin', previewLink);
   grid.addEventListener('click', previewLink);
-  for (const thumbnail of document.querySelectorAll('[data-preview-project]')) {
-    thumbnail.addEventListener('click', () => {
-      const project = projects.find(item => item.id === thumbnail.dataset.previewProject);
-      if (!grid.querySelector(`[data-project="${project.id}"]`)) clear();
-      showPreview(project);
-    });
-  }
   byId('clear-filters').addEventListener('click', clear);
   document.querySelector('[data-reset-filters]').addEventListener('click', clear);
   render();
@@ -266,9 +221,10 @@ function showProject(project) {
     return;
   }
   const equipment = models[project.model];
-  const room = project.model === 'pump'
-    ? { ...equipment, asset: 'pump-mechanical-room.glb', orbit: '19deg 59deg 108%', alt: 'Chilled-water pump skid and pipe headers in a cutaway mechanical room' }
-    : models.hall;
+  const isCrah = project.model === 'crah';
+  const room = isCrah ? models.hall : equipment;
+  const interior = isCrah ? 'data-hall-interior-final.webp' : project.image;
+  const interiorAlt = isCrah ? 'Blender render of the data hall aisle with the CRAH, raised floor, pipework and server rack' : project.alt;
   const header = document.querySelector('.masthead');
   document.title = `${project.title} | PT. Green Cold`;
   page.innerHTML = `
@@ -282,7 +238,7 @@ function showProject(project) {
     </section>
     <dl class="project-facts shell" aria-label="Project information">
       <div><dt>Services</dt><dd>${project.role}</dd></div>
-      <div><dt>Sector</dt><dd>Data Centres</dd></div>
+      <div><dt>Sector</dt><dd>${project.sector ?? 'Data Centres'}</dd></div>
       <div><dt>Location</dt><dd>Not specified</dd></div>
       <div><dt>Client</dt><dd>Not specified</dd></div>
       <div><dt>Architect</dt><dd>Not specified</dd></div>
@@ -297,57 +253,62 @@ function showProject(project) {
     </section>
     <section id="explorer" class="explorer shell" aria-labelledby="explorer-heading">
       <div class="section-heading">
-        <div><h2 id="explorer-heading">${project.model === 'pump' ? 'Mechanical Room' : 'Inside the Data Hall'}</h2></div>
+        <div><h2 id="explorer-heading">${equipment.heading ?? 'Inside the Data Hall'}</h2></div>
         <p id="viewer-help">Rotate the room and select a numbered point to inspect the equipment.</p>
       </div>
       <div class="viewer-modes" role="group" aria-label="Model and render views">
         <button type="button" data-view="room" aria-pressed="true">Room View</button>
-        ${project.model === 'hall' ? '' : '<button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button>'}
-        ${project.model === 'pump' ? '' : '<button type="button" data-view="interior" aria-pressed="false">Interior Render</button>'}
+        <button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button>
+        <button type="button" data-view="interior" aria-pressed="false">Interior Render</button>
       </div>
       <div id="viewer-mount"></div>
     </section>
     <section class="project-gallery shell" aria-labelledby="gallery-heading">
       <div class="related-project-heading">
-        <h2 id="gallery-heading">Reference Photos</h2>
+        <h2 id="gallery-heading">${isCrah ? 'Reference Photos' : 'Project Renders'}</h2>
         <div class="gallery-controls" aria-label="Photo navigation">
           <button class="button button-outline" id="gallery-previous" type="button" aria-controls="project-photos" disabled>Previous</button>
           <button class="button button-outline" id="gallery-next" type="button" aria-controls="project-photos">Next</button>
         </div>
       </div>
       <div class="project-gallery-grid" id="project-photos" role="region" aria-labelledby="gallery-heading" tabindex="0">
-        ${referencePhotos[project.model].map(photo => `
-          <figure>
-            <a href="./assets/reference-${photo.asset}.webp"><img src="./assets/reference-${photo.asset}.webp" alt="${photo.caption}" loading="lazy"></a>
-            <figcaption>${photo.caption}<small>
+        ${referencePhotos[project.model].map(photo => {
+          const image = photo.image ?? `reference-${photo.asset}.webp`;
+          return `<figure>
+            <a href="./assets/${image}"><img src="./assets/${image}" alt="${photo.caption}" loading="lazy"></a>
+            <figcaption>${photo.caption}${photo.file ? `<small>
               <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file)}">${photo.author}</a> ·
               ${photo.license ? `<a href="https://creativecommons.org/licenses/by-sa/${photo.license}/">CC BY-SA ${photo.license}</a>` : 'Public domain'} · Resized
-            </small></figcaption>
-          </figure>`).join('')}
+            </small>` : ''}</figcaption>
+          </figure>`;
+        }).join('')}
       </div>
     </section>
     ${projects.length > 1 ? `<section class="related-projects shell" aria-labelledby="related-heading">
       <div class="related-project-heading"><h2 id="related-heading">Related Projects</h2><a class="button button-outline" href="./#projects">All Projects</a></div>
       <div class="related-project-grid">
         ${projects.filter(item => item.id !== project.id).map(item => `
-          <div class="project-preview related-project-card">
+          <a class="project-preview related-project-card" href="./project.html?id=${item.id}">
             <img src="./assets/${item.image}" alt="" loading="lazy">
             <span class="project-preview-caption"><strong>${item.title}</strong></span>
-          </div>`).join('')}
+          </a>`).join('')}
       </div>
     </section>` : ''}`;
   page.querySelector('.case-opening').prepend(header);
   header.className = 'masthead shell case-opening-nav';
   const modes = page.querySelectorAll('[data-view]');
   function showView(view) {
+    const closeup = view === 'equipment' && equipment.closeOrbit;
     const model = view === 'room' ? room : equipment;
+    const orbit = closeup || model.orbit;
+    const target = closeup ? model.components[0].point : 'auto auto auto';
     for (const mode of modes) mode.setAttribute('aria-pressed', String(mode.dataset.view === view));
     byId('viewer-help').hidden = view === 'interior';
     if (view === 'interior') {
       byId('viewer-mount').innerHTML = `
         <figure class="interior-render">
-          <a href="./assets/data-hall-interior-final.webp">
-            <img src="./assets/data-hall-interior-final.webp" width="1920" height="1300" alt="Blender render from inside the data hall aisle with the CRAH, raised floor, pipework and server rack">
+          <a href="./assets/${interior}">
+            <img src="./assets/${interior}" alt="${interiorAlt}">
           </a>
         </figure>`;
       return;
@@ -355,7 +316,7 @@ function showProject(project) {
     byId('viewer-mount').innerHTML = `
       <div class="viewer-layout">
         <div class="viewer-stage">
-          <model-viewer id="equipment-model" src="./assets/${model.asset}" alt="${model.alt}" camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="${model.orbit}" field-of-view="30deg" min-camera-orbit="auto 32deg 65%" max-camera-orbit="auto 115deg 170%" exposure="1.15" shadow-intensity=".4" loading="eager" poster="./assets/${view === 'equipment' && project.model === 'crah' ? 'crah-poster.webp' : project.image}"></model-viewer>
+          <model-viewer id="equipment-model" src="./assets/${model.asset}" alt="${model.alt}" camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="${orbit}" camera-target="${target}" field-of-view="30deg" min-camera-orbit="auto 32deg ${closeup ? 34 : 65}%" max-camera-orbit="auto 115deg 170%" exposure="1.15" shadow-intensity=".4" loading="eager" poster="./assets/${view === 'equipment' && project.model === 'crah' ? 'crah-poster.webp' : project.image}"></model-viewer>
           <div class="viewer-status"><span class="live-dot"></span><span id="viewer-status" role="status">Loading 3D model</span></div>
           <button id="reset-view" class="viewer-reset" type="button">Reset view</button>
           <div class="viewer-instructions"><span>Click a point</span><span>Drag to rotate</span><span>Scroll or pinch to zoom</span></div>
@@ -365,7 +326,7 @@ function showProject(project) {
           <div id="component-menu" class="component-menu" role="group" aria-label="Select a component"></div>
         </aside>
       </div>`;
-    setupViewer(model, view === 'equipment' ? project.model : 'room');
+    setupViewer(model, view === 'equipment' ? project.model : 'room', { orbit, target, closeup });
   }
   for (const mode of modes) mode.addEventListener('click', () => {
     if (mode.getAttribute('aria-pressed') !== 'true') showView(mode.dataset.view);
@@ -389,7 +350,7 @@ function setupPhotoCarousel() {
   new ResizeObserver(updateControls).observe(track);
 }
 
-function setupViewer(config, modelId) {
+function setupViewer(config, modelId, { orbit, target, closeup }) {
   const model = byId('equipment-model');
   const menu = byId('component-menu');
   const status = byId('viewer-status');
@@ -397,6 +358,7 @@ function setupViewer(config, modelId) {
   function select(id) {
     const item = config.components.find(component => component.id === id);
     if (!item) return;
+    if (closeup) model.cameraTarget = item.point;
     byId('component-title').textContent = item.name;
     byId('component-description').textContent = item.description;
     for (const button of document.querySelectorAll('[data-component]'))
@@ -446,8 +408,8 @@ function setupViewer(config, modelId) {
     });
   }
   byId('reset-view').addEventListener('click', () => {
-    model.cameraOrbit = config.orbit;
-    model.cameraTarget = 'auto auto auto';
+    model.cameraOrbit = orbit;
+    model.cameraTarget = target;
     model.fieldOfView = '30deg';
     model.jumpCameraToGoal?.();
     select(config.components[0].id);

@@ -247,6 +247,13 @@ function setupPortfolio() {
   grid.addEventListener('mouseover', previewLink);
   grid.addEventListener('focusin', previewLink);
   grid.addEventListener('click', previewLink);
+  for (const thumbnail of document.querySelectorAll('[data-preview-project]')) {
+    thumbnail.addEventListener('click', () => {
+      const project = projects.find(item => item.id === thumbnail.dataset.previewProject);
+      if (!grid.querySelector(`[data-project="${project.id}"]`)) clear();
+      showPreview(project);
+    });
+  }
   byId('clear-filters').addEventListener('click', clear);
   document.querySelector('[data-reset-filters]').addEventListener('click', clear);
   render();

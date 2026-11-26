@@ -16,6 +16,7 @@ const projects = [
   },
   {
     id: 'chilled-water-fitout',
+    unpublished: true,
     title: 'Chilled-Water Distribution Fit-Out',
     type: 'New build',
     delivery: 'new',
@@ -31,6 +32,7 @@ const projects = [
   },
   {
     id: 'airflow-upgrade',
+    unpublished: true,
     title: 'Raised-Floor Airflow Upgrade',
     type: 'Live retrofit',
     delivery: 'retrofit',
@@ -44,7 +46,7 @@ const projects = [
     constraint: 'Keep service access clear and complete changes in the operator’s approved maintenance windows.',
     evidence: 'Measure airflow and rack inlet temperatures before and after the work, then verify against the agreed acceptance criteria.'
   }
-];
+].filter(project => !project.unpublished);
 
 const components = [
   { id: 'coil', name: 'Cooling coil', point: '-.19m 1.29m .25m', normal: '0m .44m .89m',
@@ -311,7 +313,7 @@ function showProject(project) {
           </figure>`).join('')}
       </div>
     </section>
-    <section class="related-projects shell" aria-labelledby="related-heading">
+    ${projects.length > 1 ? `<section class="related-projects shell" aria-labelledby="related-heading">
       <div class="related-project-heading"><h2 id="related-heading">Related Projects</h2><a class="button button-outline" href="./#projects">All Projects</a></div>
       <div class="related-project-grid">
         ${projects.filter(item => item.id !== project.id).map(item => `
@@ -320,7 +322,7 @@ function showProject(project) {
             <span class="project-preview-caption"><strong>${item.title}</strong></span>
           </a>`).join('')}
       </div>
-    </section>`;
+    </section>` : ''}`;
   page.querySelector('.case-opening').prepend(header);
   header.className = 'masthead shell case-opening-nav';
   const modes = page.querySelectorAll('[data-view]');

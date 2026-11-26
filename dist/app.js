@@ -104,6 +104,20 @@ const models = {
   }
 };
 
+const cleanroomRoom = {
+    asset: 'cleanroom-fitout.glb',
+    alt: 'Cleanroom cutaway with fan filter units, airlock, air returns and ESD workstations',
+    orbit: '22deg 57deg 106%',
+    heading: 'Inside the Cleanroom',
+    components: [
+      { id: 'airlock', name: 'Airlock door', point: '2.25m 1.65m -9.29m', normal: '0m 0m 1m', description: 'The airlock controls the transition between adjacent areas and limits air exchange at the entrance.' },
+      { id: 'ffu', name: 'Fan filter unit', point: '-3.6m 4.83m -1.35m', normal: '0m 1m 0m', description: 'The ceiling-mounted fan filter unit supplies filtered air to the production zone.' },
+      { id: 'pressure', name: 'Room pressure monitor', point: '5.25m 1.63m -9.21m', normal: '0m 0m 1m', description: 'The monitor displays the pressure difference used to check airflow direction between adjoining areas.' },
+      { id: 'bench', name: 'ESD workstation', point: '-1.5m 1.04m -3.1m', normal: '0m 1m 0m', description: 'The work surface supports handling and assembly of static-sensitive electronic components.' },
+      { id: 'return', name: 'Low-level return grille', point: '-6.61m .65m -4m', normal: '1m 0m 0m', description: 'The grille provides a return path from the occupied zone back to the air handling system.' }
+    ]
+};
+
 const electricalPair = {
   ...models.electrical,
   asset: 'electrical-two-components.glb',
@@ -231,6 +245,7 @@ function showProject(project) {
   const equipment = models[project.model];
   const isCrah = project.model === 'crah';
   const isElectrical = project.model === 'electrical';
+  const room = isCrah ? models.hall : isElectrical ? null : cleanroomRoom;
   const header = document.querySelector('.masthead');
   document.title = `${project.title} | PT. Green Cold`;
   page.innerHTML = `
@@ -260,7 +275,7 @@ function showProject(project) {
     <section id="explorer" class="explorer shell" aria-labelledby="explorer-heading">
       <div class="section-heading">
         <div><h2 id="explorer-heading">${equipment.heading ?? 'Inside the Data Hall'}</h2></div>
-        <p id="viewer-help">Rotate the ${isCrah ? 'room' : 'equipment'} and select a numbered point to inspect a component.</p>
+        <p id="viewer-help">Rotate the ${room ? 'room' : 'equipment'} and select a numbered point to inspect a component.</p>
       </div>
       ${isCrah ? `<div class="viewer-modes" role="group" aria-label="Model and render views">
         <button type="button" data-view="room" aria-pressed="true">Room View</button>
@@ -269,7 +284,10 @@ function showProject(project) {
       </div>` : isElectrical ? `<div class="viewer-modes" role="group" aria-label="Equipment views">
         <button type="button" data-view="equipment" aria-pressed="true">Equipment Close-up</button>
         <button type="button" data-view="pair" aria-pressed="false">Switchgear &amp; MCC</button>
-      </div>` : ''}
+      </div>` : `<div class="viewer-modes" role="group" aria-label="Room and equipment views">
+        <button type="button" data-view="room" aria-pressed="true">Room View</button>
+        <button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button>
+      </div>`}
       <div id="viewer-mount"></div>
     </section>
     <section class="project-gallery shell" aria-labelledby="gallery-heading">
@@ -307,9 +325,13 @@ function showProject(project) {
   header.className = 'masthead shell case-opening-nav';
   const modes = page.querySelectorAll('[data-view]');
   function showView(view) {
-    const model = view === 'room' ? models.hall : view === 'pair' ? electricalPair : equipment;
+    const model = view === 'room' ? room : view === 'pair' ? electricalPair : equipment;
     for (const mode of modes) mode.setAttribute('aria-pressed', String(mode.dataset.view === view));
-    byId('viewer-help').hidden = view === 'interior';
+    const help = byId('viewer-help');
+    help.hidden = view === 'interior';
+    help.textContent = view === 'room'
+      ? 'Rotate the room and select a numbered point to inspect a component.'
+      : 'Rotate the equipment and select a numbered point to inspect a component.';
     if (view === 'interior') {
       byId('viewer-mount').innerHTML = `
         <figure class="interior-render">
@@ -337,7 +359,7 @@ function showProject(project) {
   for (const mode of modes) mode.addEventListener('click', () => {
     if (mode.getAttribute('aria-pressed') !== 'true') showView(mode.dataset.view);
   });
-  showView(isCrah ? 'room' : 'equipment');
+  showView(room ? 'room' : 'equipment');
   setupPhotoCarousel();
 }
 

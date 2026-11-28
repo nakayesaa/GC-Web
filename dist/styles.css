@@ -1812,3 +1812,95 @@ dialog::backdrop {
     flex-direction: column;
   }
 }
+
+.pq-hub {
+  padding-block: clamp(40px, 7vw, 84px);
+}
+.pq-hub-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.pq-hub-heading h1 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 82px);
+}
+.pq-hub-heading p,
+.pq-hub-section p {
+  color: var(--muted);
+  max-width: 58ch;
+}
+.pq-hub-section {
+  margin-top: clamp(32px, 6vw, 64px);
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.pq-hub-section h2 {
+  margin: 0 0 8px;
+}
+.pq-projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 32px);
+  margin-top: 20px;
+}
+.pq-project {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.pq-project img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.pq-project span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.pq-project strong {
+  font-size: clamp(17px, 2vw, 23px);
+}
+.pq-sector-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.pq-sector-list a {
+  display: grid;
+  gap: 5px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pq-sector-list span {
+  color: var(--muted);
+}
+.pq-text-link,
+.pq-project:hover strong,
+.pq-sector-list a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 680px) {
+  .pq-hub-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pq-projects,
+  .pq-sector-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .pq-masthead {
+    flex-wrap: wrap;
+  }
+  .pq-masthead nav {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}

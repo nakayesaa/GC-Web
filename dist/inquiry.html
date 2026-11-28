@@ -8,11 +8,11 @@
       content="Discuss an engineering project or request the Green Cold prequalification portfolio."
     />
     <title>Project Inquiry | PT. Green Cold</title>
-    <link rel="stylesheet" href="./styles.css?v=07b8b81f28" />
-    <script type="module" src="./inquiry.js?v=bb9190a5c0"></script>
+    <link rel="stylesheet" href="./styles.css?v=7122a0058a" />
+    <script type="module" src="./inquiry.js?v=3ca3a8aadc"></script>
   </head>
   <body>
-    <header class="masthead shell">
+    <header class="masthead shell pq-masthead">
       <a class="brand" href="./">
         <img
           src="./assets/green-cold-logo.png"
@@ -25,6 +25,7 @@
         <a href="./#projects">Projects</a>
         <a href="./products.html">Products</a>
         <a href="./about.html">About</a>
+        <a href="./prequalification.html">Prequalification</a>
       </nav>
     </header>
     <main class="shell inquiry-layout">
@@ -51,6 +52,7 @@
           Inquiry type
           <select name="type" id="inquiry-type">
             <option value="project">Project inquiry</option>
+            <option value="capabilities">Sector capabilities request</option>
             <option value="full-pq">Full PQ request</option>
           </select>
         </label>
@@ -82,6 +84,16 @@
             required
             maxlength="100"
         /></label>
+        <label id="sector-field">
+          Sector <span id="sector-optional" class="optional">(optional)</span>
+          <select name="sector" id="inquiry-sector">
+            <option value="">Select a sector</option>
+            <option value="data-centres">Data Centres</option>
+            <option value="electronics">Electronics Manufacturing</option>
+            <option value="food-pharma">Food &amp; Pharmaceuticals</option>
+            <option value="industrial">Other Industrial Facilities</option>
+          </select>
+        </label>
         <label>
           Relevant project <span class="optional">(optional)</span>
           <select name="project" id="inquiry-project">

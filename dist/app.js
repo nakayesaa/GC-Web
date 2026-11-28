@@ -550,8 +550,8 @@ function showProject(project) {
     </section>
     <section class="pq-panel shell" aria-labelledby="pq-heading">
       <div>
-        <h2 id="pq-heading">Prequalification</h2>
-        <p>Review our services and request supporting records through sales.</p>
+        <h2 id="pq-heading"><a href="./prequalification.html">Prequalification</a></h2>
+        <p>Browse all project scopes or <a class="pq-text-link" href="./prequalification.html#sectors-heading">request capabilities by sector</a>.</p>
       </div>
       <div class="pq-actions">
         <a class="button button-dark" href="./downloads/Green-Cold-PQ-Lite.pdf" download>Download PQ Lite</a>

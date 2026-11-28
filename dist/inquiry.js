@@ -1,12 +1,20 @@
 const salesEmail = 'marketing@greencold.co.id';
 const form = document.querySelector('#inquiry-form');
 const type = document.querySelector('#inquiry-type');
+const sector = document.querySelector('#inquiry-sector');
 const project = document.querySelector('#inquiry-project');
 const status = document.querySelector('#inquiry-status');
 const fallback = document.querySelector('#inquiry-copy-fallback');
 const params = new URLSearchParams(location.search);
 
-if (params.get('type') === 'full-pq') type.value = 'full-pq';
+const requestType = params.get('type');
+if ([...type.options].some((option) => option.value === requestType)) {
+  type.value = requestType;
+}
+const sectorId = params.get('sector');
+if ([...sector.options].some((option) => option.value === sectorId)) {
+  sector.value = sectorId;
+}
 const projectId = params.get('project');
 if ([...project.options].some((option) => option.value === projectId)) {
   project.value = projectId;
@@ -14,12 +22,19 @@ if ([...project.options].some((option) => option.value === projectId)) {
 
 function updateInquiryType() {
   const fullPQ = type.value === 'full-pq';
+  const capabilities = type.value === 'capabilities';
   document.querySelector('#inquiry-title').textContent = fullPQ
     ? 'Request Full PQ'
-    : 'Project Inquiry';
+    : capabilities
+      ? 'Request Sector Capabilities'
+      : 'Project Inquiry';
   document.querySelector('#inquiry-intro').textContent = fullPQ
     ? 'Tell us which package you are evaluating so sales can identify relevant references and discuss document access.'
-    : 'Tell us what you are planning so our team can follow up with the right information.';
+    : capabilities
+      ? 'Select your sector and describe the package. Sales can follow up with matching capabilities and references.'
+      : 'Tell us what you are planning so our team can follow up with the right information.';
+  sector.required = capabilities;
+  document.querySelector('#sector-optional').hidden = capabilities;
   document.querySelector('#pq-note').hidden = !fullPQ;
 }
 type.addEventListener('change', updateInquiryType);
@@ -44,12 +59,16 @@ function createDraft() {
   const fullPQ = type.value === 'full-pq';
   const subject = fullPQ
     ? 'Green Cold website | Full PQ request'
-    : 'Green Cold website | Project inquiry';
+    : type.value === 'capabilities'
+      ? 'Green Cold website | Sector capabilities request'
+      : 'Green Cold website | Project inquiry';
   const lines = [
     `Name: ${fields.get('name').trim()}`,
     `Work email: ${fields.get('email').trim()}`,
     `Company: ${fields.get('company').trim()}`,
   ];
+  if (sector.value)
+    lines.push(`Sector: ${sector.selectedOptions[0].textContent.trim()}`);
   if (project.value)
     lines.push(
       `Relevant project: ${project.selectedOptions[0].textContent.trim()}`,

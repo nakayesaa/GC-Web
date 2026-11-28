@@ -1,0 +1,16 @@
+name = "green-cold-inquiry"
+main = "worker.mjs"
+compatibility_date = "2026-11-28"
+
+[vars]
+WEB_ORIGIN = "https://nakayesaa.github.io"
+SALES_TO = "marketing@greencold.co.id"
+SALES_FROM = "inquiry@YOUR-VERIFIED-SENDER-DOMAIN"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "green-cold-inquiries"
+database_id = "REPLACE_WITH_PRIVATE_D1_ID"
+
+[triggers]
+crons = ["*/5 * * * *"]

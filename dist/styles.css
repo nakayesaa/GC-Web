@@ -1904,3 +1904,8 @@ dialog::backdrop {
     justify-content: flex-start;
   }
 }
+
+.project-spec-note { color: var(--muted); font-size: 14px; padding-top: 12px; }
+.project-facts { grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr)); }
+
+#inquiry-check:empty { display: none; }

@@ -1,59 +1,5 @@
-const projects = [
-  {
-    id: 'crah-retrofit',
-    title: 'CRAH Replacement in an Operating Data Hall',
-    type: 'Live retrofit',
-    image: 'project-crah.webp',
-    system: 'CRAH & chilled water',
-    model: 'crah',
-    alt: 'CRAH cabinet with its access panel open',
-    summary:
-      'Replace perimeter cooling units within an agreed changeover window.',
-    role: 'Mechanical installation and commissioning support',
-    scope:
-      'Set the replacement CRAH units, connect chilled-water branches and condensate drains, and coordinate tie-ins with the controls team.',
-    constraint:
-      'Existing racks stay in service during changeover. The operating team approves the sequence and sign-off points.',
-    evidence:
-      'Review the method statement, record unit start-up and water-flow readings, and document handover.',
-  },
-  {
-    id: 'electrical-fitout',
-    title: 'Data Centre Electrical Distribution Fit-Out',
-    type: 'New build',
-    image: 'reference-switchgear.jpg',
-    sector: 'Data Centres',
-    model: 'electrical',
-    alt: 'Reference photo of main electrical distribution switchgear',
-    summary:
-      'Install low-voltage switchgear and route feeders through a dedicated electrical room.',
-    role: 'Electrical installation and commissioning support',
-    scope:
-      'Set the switchgear and feeder cabinets, install busduct and cable ladders, and terminate and label the distribution circuits.',
-    constraint:
-      'Coordinate overhead routing with other services and keep cabinet access and service clearances open.',
-    evidence:
-      'Review inspection records, circuit identification, continuity and insulation test results before handover.',
-  },
-  {
-    id: 'cleanroom-fitout',
-    title: 'Electronics Manufacturing Cleanroom Fit-Out',
-    type: 'New build',
-    image: 'reference-cleanroom-interior.jpg',
-    sector: 'Electronics Manufacturing',
-    model: 'cleanroom',
-    alt: 'Reference photo of a cleanroom with ceiling filtration',
-    summary:
-      'Fit out a controlled production area with filtered supply air, sealed partitions and an airlock.',
-    role: 'Cleanroom installation and commissioning support',
-    scope:
-      'Fit sealed panels and glazed partitions, install airlock doors, fan filter units and return grilles, and coordinate the ESD workstations.',
-    constraint:
-      'Coordinate the filter grid with lights and ductwork, maintain service access and seal interfaces around penetrations.',
-    evidence:
-      'Review airflow, room pressure and particle count records against the project acceptance criteria.',
-  },
-];
+import { projects } from './project-data.js';
+import { track } from './site-events.js';
 
 const components = [
   {
@@ -430,7 +376,10 @@ const grid = byId('project-grid');
 const dialog = byId('dialog');
 const dialogBody = byId('dialog-body');
 const activeProject = projects.find(
-  (project) => project.id === new URLSearchParams(location.search).get('id'),
+  (project) =>
+    project.id ===
+    (document.body.dataset.project ||
+      new URLSearchParams(location.search).get('id')),
 );
 let dialogOpener = null;
 
@@ -442,7 +391,7 @@ function setupPortfolio() {
   function showPreview(project) {
     if (!project || project.id === previewed) return;
     previewed = project.id;
-    preview.href = `./project.html?id=${project.id}`;
+    preview.href = `./${project.id}.html`;
     image.src = `./assets/${project.image}`;
     image.alt = project.alt;
     byId('project-preview-type').textContent = project.type;
@@ -458,7 +407,7 @@ function setupPortfolio() {
   grid.innerHTML = projects
     .map(
       (project) => `
-      <a class="project" data-project="${project.id}" href="./project.html?id=${project.id}">
+      <a class="project" data-project="${project.id}" href="./${project.id}.html">
         <span class="project-image"><img src="./assets/${project.image}" alt="" width="900" height="600" loading="lazy"></span>
         <span class="card-content">
           <span class="card-type">${project.type}</span>
@@ -489,6 +438,8 @@ function showProject(project) {
       '<div class="empty"><h1>Solution unavailable</h1><p><a class="text-button" href="./#projects">View all solutions</a></p></div>';
     return;
   }
+  document.body.dataset.project = project.id;
+  track('project_view', project.id);
   const equipment = models[project.model];
   const isCrah = project.model === 'crah';
   const isElectrical = project.model === 'electrical';
@@ -508,18 +459,17 @@ function showProject(project) {
         <div class="case-actions"><a class="button button-dark" href="#explorer">Explore in 3D</a><button class="button button-white" data-technical-summary>Technical Summary</button></div>
       </div>
     </section>
-    <dl class="project-facts shell" aria-label="Project information">
+    <p class="project-spec-note shell">${project.specificationLabel}. Quantities describe the design or visualised model.</p>
+    <dl class="project-facts shell" aria-label="Project information and indicative specifications">
       <div><dt>Services</dt><dd>${project.role}</dd></div>
       <div><dt>Sector</dt><dd>${project.sector ?? 'Data Centres'}</dd></div>
-      <div><dt>Location</dt><dd>Not specified</dd></div>
-      <div><dt>Client</dt><dd>Not specified</dd></div>
-      <div><dt>Architect</dt><dd>Not specified</dd></div>
+      ${project.specifications.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
     </dl>
     <section class="case-overview shell project-scope" aria-labelledby="overview-heading">
       <div><h2 id="overview-heading">Installation &amp; Commissioning</h2></div>
       <div class="case-facts">
         <div><h3>Typical Scope</h3><p><strong>${project.role}.</strong> ${project.scope}</p></div>
-        <div><h3>Site Requirements</h3><p>${project.constraint}</p></div>
+        <div><h3>Operational Constraints</h3><p>${project.constraint}</p></div>
         <div><h3>Commissioning Checks</h3><p>${project.evidence}</p></div>
       </div>
     </section>
@@ -594,7 +544,7 @@ function showProject(project) {
           .filter((item) => item.id !== project.id)
           .map(
             (item) => `
-          <a class="project-preview related-project-card" href="./project.html?id=${item.id}">
+          <a class="project-preview related-project-card" href="./${item.id}.html">
             <img src="./assets/${item.image}" alt="" loading="lazy">
             <span class="project-preview-caption"><strong>${item.title}</strong></span>
           </a>`,
@@ -644,8 +594,10 @@ function showProject(project) {
   }
   for (const mode of modes)
     mode.addEventListener('click', () => {
-      if (mode.getAttribute('aria-pressed') !== 'true')
+      if (mode.getAttribute('aria-pressed') !== 'true') {
+        track('viewer_interaction', project.id, mode.dataset.view);
         showView(mode.dataset.view);
+      }
     });
   showView(room ? 'room' : 'equipment');
   setupPhotoCarousel();
@@ -695,17 +647,29 @@ function setupViewer(config, modelId) {
     hotspot.dataset.component = item.id;
     hotspot.textContent = number;
     hotspot.setAttribute('aria-label', `Inspect ${item.name}`);
-    hotspot.addEventListener('click', () => select(item.id));
+    hotspot.addEventListener('click', () => {
+      track('viewer_interaction', document.body.dataset.project, item.id);
+      select(item.id);
+    });
     model.append(hotspot);
     const option = document.createElement('button');
     option.type = 'button';
     option.className = 'component-option';
     option.dataset.component = item.id;
     option.innerHTML = `<span class="number" aria-hidden="true">${number}</span><span>${item.name}</span>`;
-    option.addEventListener('click', () => select(item.id));
+    option.addEventListener('click', () => {
+      track('viewer_interaction', document.body.dataset.project, item.id);
+      select(item.id);
+    });
     menu.append(option);
   });
   select(config.components[0].id);
+  let rotated = false;
+  model.addEventListener('camera-change', (event) => {
+    if (rotated || event.detail.source !== 'user-interaction') return;
+    rotated = true;
+    track('viewer_interaction', document.body.dataset.project, 'orbit');
+  });
   model.addEventListener('load', () => {
     status.parentElement.hidden = true;
   });

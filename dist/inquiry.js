@@ -1,3 +1,6 @@
+import { endpoint, turnstileSiteKey } from './service-config.js';
+import { utmSource } from './site-events.js';
+
 const salesEmail = 'marketing@greencold.co.id';
 const form = document.querySelector('#inquiry-form');
 const type = document.querySelector('#inquiry-type');
@@ -77,13 +80,87 @@ function createDraft() {
   return { subject, body: lines.join('\r\n') };
 }
 
-form.addEventListener('submit', (event) => {
+const captureEnabled = Boolean(endpoint && turnstileSiteKey);
+const send = document.querySelector('#send-inquiry');
+let widget;
+let challenge = '';
+let leadId;
+if (captureEnabled) {
+  send.textContent = 'Submit Inquiry';
+  send.disabled = true;
+  document.querySelector('#inquiry-instructions').textContent =
+    'Your request is sent directly to Green Cold sales.';
+  const script = document.createElement('script');
+  script.src =
+    'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.onload = () => {
+    widget = window.turnstile.render('#inquiry-check', {
+      sitekey: turnstileSiteKey,
+      action: 'inquiry',
+      callback: (token) => {
+        challenge = token;
+        send.disabled = false;
+      },
+      'expired-callback': () => {
+        challenge = '';
+        send.disabled = true;
+      },
+      'error-callback': () => {
+        status.textContent =
+          'The security check is unavailable. You can copy the inquiry and email sales.';
+      },
+    });
+  };
+  script.onerror = () => {
+    status.textContent =
+      'The security check is unavailable. You can copy the inquiry and email sales.';
+  };
+  document.head.append(script);
+}
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const draft = createDraft();
   if (!draft) return;
-  status.textContent =
-    'Send the draft from your email app. If it does not open, use Copy Inquiry.';
-  window.location.href = `mailto:${salesEmail}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
+  if (!captureEnabled) {
+    status.textContent =
+      'Send the draft from your email app. If it does not open, use Copy Inquiry.';
+    window.location.href = `mailto:${salesEmail}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
+    return;
+  }
+  if (!challenge) {
+    status.textContent = 'Complete the security check and try again.';
+    return;
+  }
+  send.disabled = true;
+  status.textContent = 'Sending your inquiry.';
+  try {
+    leadId ||= crypto.randomUUID();
+    const payload = Object.fromEntries(new FormData(form));
+    delete payload['cf-turnstile-response'];
+    const response = await fetch(`${endpoint}/inquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...payload,
+        id: leadId,
+        challenge,
+        utm_source: utmSource,
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok)
+      throw new Error(result.error || 'Unable to submit.');
+    status.textContent = `Inquiry received. Reference ${result.id}.`;
+    form.reset();
+    updateInquiryType();
+    leadId = undefined;
+  } catch (err) {
+    status.textContent = `${err.message || 'Unable to submit.'} You can retry or copy your inquiry.`;
+  } finally {
+    challenge = '';
+    window.turnstile.reset(widget);
+  }
 });
 
 document.querySelector('#copy-inquiry').addEventListener('click', async () => {

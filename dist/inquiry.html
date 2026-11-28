@@ -8,8 +8,8 @@
       content="Discuss an engineering project or request the Green Cold prequalification portfolio."
     />
     <title>Project Inquiry | PT. Green Cold</title>
-    <link rel="stylesheet" href="./styles.css?v=7122a0058a" />
-    <script type="module" src="./inquiry.js?v=3ca3a8aadc"></script>
+    <link rel="stylesheet" href="./styles.css?v=see1" />
+    <script type="module" src="./inquiry.js?v=see1"></script>
   </head>
   <body>
     <header class="masthead shell pq-masthead">
@@ -122,15 +122,16 @@
         <p class="inquiry-note">
           Please leave confidential records out of this initial inquiry.
         </p>
+        <div id="inquiry-check"></div>
         <div class="inquiry-actions">
-          <button class="button button-dark" type="submit">
+          <button class="button button-dark" id="send-inquiry" type="submit">
             Open Email Draft
           </button>
           <button class="button button-outline" type="button" id="copy-inquiry">
             Copy Inquiry
           </button>
         </div>
-        <p class="inquiry-note">
+        <p class="inquiry-note" id="inquiry-instructions">
           Review and send the draft in your email app to
           <a href="mailto:marketing@greencold.co.id"
             >marketing@greencold.co.id</a

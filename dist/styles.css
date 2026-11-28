@@ -1684,3 +1684,131 @@ dialog::backdrop {
   max-height: min(76svh, 760px);
   object-fit: contain;
 }
+
+.company-proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin-block: 32px 0;
+  border-block: 1px solid var(--line);
+}
+
+.company-proof li {
+  display: grid;
+  gap: 5px;
+  padding: 18px 20px;
+}
+
+.company-proof li + li {
+  border-inline-start: 1px solid var(--line);
+}
+.company-proof a,
+.company-proof span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.company-proof a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pq-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-block-start: 1px solid var(--line);
+  padding-block: 30px;
+}
+.pq-panel h2 {
+  margin: 0 0 8px;
+}
+.pq-panel p {
+  margin: 0;
+  color: var(--muted);
+}
+.pq-actions,
+.inquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inquiry-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 7vw, 105px);
+  padding-block: clamp(42px, 7vw, 96px);
+  max-width: 1100px;
+}
+.inquiry-intro h1 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 76px);
+}
+.inquiry-intro p {
+  color: var(--muted);
+  margin-block: 16px 24px;
+}
+.inquiry-form {
+  display: grid;
+  gap: 15px;
+}
+.inquiry-form label {
+  display: block;
+  font-weight: 600;
+}
+.inquiry-form input,
+.inquiry-form select,
+.inquiry-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+  font-weight: 400;
+}
+.inquiry-form textarea {
+  resize: vertical;
+}
+.inquiry-field-pair {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.inquiry-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.inquiry-note a {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.inquiry-note:empty {
+  display: none;
+}
+.optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (max-width: 650px) {
+  .company-proof,
+  .inquiry-layout,
+  .inquiry-field-pair {
+    grid-template-columns: 1fr;
+  }
+  .company-proof li + li {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+  }
+  .pq-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

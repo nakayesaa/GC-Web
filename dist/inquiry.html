@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Discuss an engineering project or request the Green Cold prequalification portfolio."
+    />
+    <title>Project Inquiry | PT. Green Cold</title>
+    <link rel="stylesheet" href="./styles.css?v=07b8b81f28" />
+    <script type="module" src="./inquiry.js?v=bb9190a5c0"></script>
+  </head>
+  <body>
+    <header class="masthead shell">
+      <a class="brand" href="./">
+        <img
+          src="./assets/green-cold-logo.png"
+          alt="PT Green Cold"
+          width="660"
+          height="140"
+        />
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="./#projects">Projects</a>
+        <a href="./products.html">Products</a>
+        <a href="./about.html">About</a>
+      </nav>
+    </header>
+    <main class="shell inquiry-layout">
+      <div class="inquiry-intro">
+        <h1 id="inquiry-title">Project Inquiry</h1>
+        <p id="inquiry-intro">
+          Tell us what you are planning so our team can follow up with the right
+          information.
+        </p>
+        <a
+          class="button button-outline"
+          href="./downloads/Green-Cold-PQ-Lite.pdf"
+          download
+          >Download PQ Lite</a
+        >
+      </div>
+      <form
+        id="inquiry-form"
+        method="post"
+        class="inquiry-form"
+        aria-labelledby="inquiry-title"
+      >
+        <label>
+          Inquiry type
+          <select name="type" id="inquiry-type">
+            <option value="project">Project inquiry</option>
+            <option value="full-pq">Full PQ request</option>
+          </select>
+        </label>
+        <p id="pq-note" class="inquiry-note" hidden>
+          Sales reviews full portfolio requests and confirms any NDA or client
+          approval requirements before sharing records.
+        </p>
+        <div class="inquiry-field-pair">
+          <label
+            >Full name<input
+              name="name"
+              autocomplete="name"
+              required
+              maxlength="80"
+          /></label>
+          <label
+            >Work email<input
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="150"
+          /></label>
+        </div>
+        <label
+          >Company<input
+            name="company"
+            autocomplete="organization"
+            required
+            maxlength="100"
+        /></label>
+        <label>
+          Relevant project <span class="optional">(optional)</span>
+          <select name="project" id="inquiry-project">
+            <option value="">Select a project</option>
+            <option value="crah-retrofit">
+              CRAH Replacement in an Operating Data Hall
+            </option>
+            <option value="electrical-fitout">
+              Data Centre Electrical Distribution Fit-Out
+            </option>
+            <option value="cleanroom-fitout">
+              Electronics Manufacturing Cleanroom Fit-Out
+            </option>
+          </select>
+        </label>
+        <label>
+          Project scope or PQ requirements
+          <textarea
+            name="message"
+            required
+            rows="4"
+            maxlength="650"
+            placeholder="For example, the system, capacity and tender timing."
+          ></textarea>
+        </label>
+        <p class="inquiry-note">
+          Please leave confidential records out of this initial inquiry.
+        </p>
+        <div class="inquiry-actions">
+          <button class="button button-dark" type="submit">
+            Open Email Draft
+          </button>
+          <button class="button button-outline" type="button" id="copy-inquiry">
+            Copy Inquiry
+          </button>
+        </div>
+        <p class="inquiry-note">
+          Review and send the draft in your email app to
+          <a href="mailto:marketing@greencold.co.id"
+            >marketing@greencold.co.id</a
+          >.
+        </p>
+        <p class="inquiry-note" id="inquiry-status" role="status"></p>
+        <div id="inquiry-copy-fallback" hidden>
+          <label
+            >Inquiry draft<textarea
+              id="inquiry-draft"
+              readonly
+              rows="6"
+            ></textarea>
+          </label>
+        </div>
+        <noscript
+          ><p>
+            Email the sales team at
+            <a href="mailto:marketing@greencold.co.id"
+              >marketing@greencold.co.id</a
+            >.
+          </p></noscript
+        >
+      </form>
+    </main>
+    <footer>
+      <div class="shell footer-content">
+        <a class="brand" href="./"
+          ><img
+            src="./assets/green-cold-logo.png"
+            alt="PT Green Cold"
+            width="660"
+            height="140"
+        /></a>
+        <p>PT. Green Cold</p>
+        <a href="mailto:marketing@greencold.co.id">Email Sales</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -548,6 +548,16 @@ function showProject(project) {
       }
       <div id="viewer-mount"></div>
     </section>
+    <section class="pq-panel shell" aria-labelledby="pq-heading">
+      <div>
+        <h2 id="pq-heading">Prequalification</h2>
+        <p>Review our services and request supporting records through sales.</p>
+      </div>
+      <div class="pq-actions">
+        <a class="button button-dark" href="./downloads/Green-Cold-PQ-Lite.pdf" download>Download PQ Lite</a>
+        <a class="button button-outline" href="./inquiry.html?type=full-pq&amp;project=${project.id}">Request Full PQ (NDA)</a>
+      </div>
+    </section>
     <section class="project-gallery shell" aria-labelledby="gallery-heading">
       <div class="related-project-heading">
         <h2 id="gallery-heading">Reference Photos</h2>
@@ -756,7 +766,7 @@ function showTechnicalSummary(project, opener) {
       <li><strong>Site requirements.</strong> ${project.constraint}</li>
       <li><strong>Commissioning checks.</strong> ${project.evidence}</li>
     </ul>
-    <div class="dialog-actions"><a class="button button-dark" href="https://www.green-cold.co.id/contact.html">Contact Us</a><button class="button button-outline" data-print>Print Summary</button></div>`;
+    <div class="dialog-actions"><a class="button button-dark" href="./inquiry.html?project=${project.id}">Contact Us</a><button class="button button-outline" data-print>Print Summary</button></div>`;
   dialog.showModal();
   dialog.querySelector('.close-dialog').focus();
 }

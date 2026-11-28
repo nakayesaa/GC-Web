@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="PT. Green Cold provides MEP and industrial engineering solutions for cleanrooms, chilled-water systems, industrial equipment and cold storage.">
+  <title>MEP Engineering Solutions | PT. Green Cold</title>
+  <link rel="stylesheet" href="./styles.css?v=63468cdb62">
+  <script type="module" src="./app.js?v=39199196eb"></script>
+</head>
+<body class="portfolio-home">
+  <a class="skip" href="#projects">Skip to projects</a>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-heading">
+      <img class="hero-image" src="./assets/hero.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      <header class="hero-masthead">
+        <a class="brand hero-brand" href="./"><img src="./assets/green-cold-logo.png" alt="Green Cold — Innovation Builds Future" width="660" height="140"></a>
+        <nav class="hero-nav" aria-label="Main navigation">
+          <a class="hero-products" href="./products.html">Products</a>
+          <div class="hero-nav-group">
+            <a href="#projects">Projects</a>
+            <a href="./about.html">About</a>
+          </div>
+          <a class="hero-pill hero-contact" href="https://www.green-cold.co.id/contact.html" aria-label="Contact Us">Contact Us</a>
+        </nav>
+      </header>
+      <div class="hero-content">
+        <nav class="hero-thumbnails" aria-label="Featured project solutions">
+          <a href="./project.html?id=crah-retrofit" aria-label="CRAH replacement"><img src="./assets/project-crah.webp" alt="" width="60" height="60"></a>
+          <a href="./project.html?id=electrical-fitout" aria-label="Data Centre Electrical Distribution Fit-Out"><img src="./assets/reference-switchgear.jpg" alt="" width="60" height="60"></a>
+          <a href="./project.html?id=cleanroom-fitout" aria-label="Electronics Manufacturing Cleanroom Fit-Out"><img src="./assets/reference-cleanroom-interior.jpg" alt="" width="60" height="60"></a>
+        </nav>
+        <p class="hero-summary">We design, install and commission cleanrooms, chilled-water systems, industrial equipment and cold storage.</p>
+        <div class="hero-title">
+          <h1 id="hero-heading">MEP Engineering<br>Solutions</h1>
+          <a class="hero-pill hero-explore" href="#projects">Explore Projects</a>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#projects" aria-label="Scroll to projects"></a>
+    </section>
+
+    <section id="projects" class="projects shell" aria-labelledby="projects-heading">
+      <div class="section-heading">
+        <h2 id="projects-heading">Featured Projects</h2>
+        <p>Explore data centre cooling and electrical systems, and cleanroom engineering for electronics manufacturing.</p>
+      </div>
+      <div class="filter-bar" hidden>
+        <div class="filters">
+          <label>System<select id="system-filter"><option value="">All systems</option><option value="equipment">CRAH installation</option><option value="electrical">Electrical distribution</option><option value="cleanroom">Cleanroom fit-out</option></select></label>
+          <label>Delivery type<select id="delivery-filter"><option value="">All delivery types</option><option value="retrofit">Live retrofit</option><option value="new">New build</option></select></label>
+          <button id="clear-filters" type="button" class="text-button" hidden>Clear filters</button>
+        </div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+      <div id="project-browser" class="project-browser">
+        <a id="project-preview" class="project-preview" href="./project.html?id=crah-retrofit">
+          <img id="project-preview-image" src="./assets/project-crah.webp" alt="CRAH cabinet with its access panel open" width="1400" height="933">
+          <span class="project-preview-caption"><span id="project-preview-type">Live retrofit</span><strong id="project-preview-title">CRAH Replacement in an Operating Data Hall</strong></span>
+        </a>
+        <div id="project-grid" class="project-grid"></div>
+      </div>
+      <p id="empty-projects" class="empty" hidden>No solutions match these filters. <button class="text-button" data-reset-filters>Clear filters</button></p>
+    </section>
+  </main>
+  <footer><div class="shell footer-content"><a class="brand" href="./"><img src="./assets/green-cold-logo.png" alt="Green Cold — Innovation Builds Future" width="660" height="140"></a><p>PT. Green Cold</p><a href="https://www.green-cold.co.id/contact.html">Contact Us</a></div></footer>
+</body>
+</html>

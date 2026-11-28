@@ -8,7 +8,8 @@ for (const button of buttons) {
     const category = button.dataset.filter;
     let visible = 0;
     for (const product of products) {
-      product.hidden = category !== 'all' && product.dataset.category !== category;
+      product.hidden =
+        category !== 'all' && product.dataset.category !== category;
       if (!product.hidden) visible++;
     }
     for (const option of buttons) {

@@ -3,68 +3,117 @@ const projects = [
     id: 'crah-retrofit',
     title: 'CRAH Replacement in an Operating Data Hall',
     type: 'Live retrofit',
-    delivery: 'retrofit',
-    systems: ['equipment', 'water'],
     image: 'project-crah.webp',
-    system: 'CRAH & chilled water', model: 'crah',
+    system: 'CRAH & chilled water',
+    model: 'crah',
     alt: 'CRAH cabinet with its access panel open',
-    summary: 'Replace perimeter cooling units within an agreed changeover window.',
+    summary:
+      'Replace perimeter cooling units within an agreed changeover window.',
     role: 'Mechanical installation and commissioning support',
-    scope: 'Set the replacement CRAH units, connect chilled-water branches and condensate drains, and coordinate tie-ins with the controls team.',
-    constraint: 'Existing racks stay in service during changeover. The operating team approves the sequence and sign-off points.',
-    evidence: 'Review the method statement, record unit start-up and water-flow readings, and document handover.'
+    scope:
+      'Set the replacement CRAH units, connect chilled-water branches and condensate drains, and coordinate tie-ins with the controls team.',
+    constraint:
+      'Existing racks stay in service during changeover. The operating team approves the sequence and sign-off points.',
+    evidence:
+      'Review the method statement, record unit start-up and water-flow readings, and document handover.',
   },
   {
     id: 'electrical-fitout',
     title: 'Data Centre Electrical Distribution Fit-Out',
     type: 'New build',
-    delivery: 'new',
-    systems: ['electrical'],
     image: 'reference-switchgear.jpg',
     sector: 'Data Centres',
     model: 'electrical',
     alt: 'Reference photo of main electrical distribution switchgear',
-    summary: 'Install low-voltage switchgear and route feeders through a dedicated electrical room.',
+    summary:
+      'Install low-voltage switchgear and route feeders through a dedicated electrical room.',
     role: 'Electrical installation and commissioning support',
-    scope: 'Set the switchgear and feeder cabinets, install busduct and cable ladders, and terminate and label the distribution circuits.',
-    constraint: 'Coordinate overhead routing with other services and keep cabinet access and service clearances open.',
-    evidence: 'Review inspection records, circuit identification, continuity and insulation test results before handover.'
+    scope:
+      'Set the switchgear and feeder cabinets, install busduct and cable ladders, and terminate and label the distribution circuits.',
+    constraint:
+      'Coordinate overhead routing with other services and keep cabinet access and service clearances open.',
+    evidence:
+      'Review inspection records, circuit identification, continuity and insulation test results before handover.',
   },
   {
     id: 'cleanroom-fitout',
     title: 'Electronics Manufacturing Cleanroom Fit-Out',
     type: 'New build',
-    delivery: 'new',
-    systems: ['cleanroom'],
     image: 'reference-cleanroom-interior.jpg',
     sector: 'Electronics Manufacturing',
     model: 'cleanroom',
     alt: 'Reference photo of a cleanroom with ceiling filtration',
-    summary: 'Fit out a controlled production area with filtered supply air, sealed partitions and an airlock.',
+    summary:
+      'Fit out a controlled production area with filtered supply air, sealed partitions and an airlock.',
     role: 'Cleanroom installation and commissioning support',
-    scope: 'Fit sealed panels and glazed partitions, install airlock doors, fan filter units and return grilles, and coordinate the ESD workstations.',
-    constraint: 'Coordinate the filter grid with lights and ductwork, maintain service access and seal interfaces around penetrations.',
-    evidence: 'Review airflow, room pressure and particle count records against the project acceptance criteria.'
-  }
+    scope:
+      'Fit sealed panels and glazed partitions, install airlock doors, fan filter units and return grilles, and coordinate the ESD workstations.',
+    constraint:
+      'Coordinate the filter grid with lights and ductwork, maintain service access and seal interfaces around penetrations.',
+    evidence:
+      'Review airflow, room pressure and particle count records against the project acceptance criteria.',
+  },
 ];
 
 const components = [
-  { id: 'coil', name: 'Cooling coil', point: '-.19m 1.29m .25m', normal: '0m .44m .89m',
-    description: 'The chilled-water coil removes heat from the return air. Fins increase the surface area in contact with the airflow.' },
-  { id: 'fan', name: 'EC plug fan', point: '-.10m .56m .20m', normal: '0m .62m .78m',
-    description: 'A backward-curved centrifugal impeller moves air through the coil and discharges it toward the raised-floor plenum.' },
-  { id: 'filter', name: 'Air filter', point: '.17m 1.83m .17m', normal: '0m 1m 0m',
-    description: 'A removable cassette traps debris before return air reaches the coil. Pressure taps monitor resistance across the filter.' },
-  { id: 'water', name: 'Chilled-water pipes', point: '.61m .81m .20m', normal: '.70m 0m .70m',
-    description: 'Supply and return pipes connect the coil to the chilled-water loop. A modulating valve controls flow through the unit.' },
-  { id: 'drain', name: 'Condensate drain', point: '-.47m .37m .25m', normal: '0m 0m 1m',
-    description: 'The pan collects moisture from the coil. The trapped drain carries condensate away from the cabinet.' },
-  { id: 'controls', name: 'Controls & wiring', point: '-.36m 1.88m .44m', normal: '0m 0m 1m',
-    description: 'Unit controls coordinate fan speed, water-valve position and sensor inputs. The front display surfaces status and alarms.' }
+  {
+    id: 'coil',
+    name: 'Cooling coil',
+    point: '-.19m 1.29m .25m',
+    normal: '0m .44m .89m',
+    description:
+      'The chilled-water coil removes heat from the return air. Fins increase the surface area in contact with the airflow.',
+  },
+  {
+    id: 'fan',
+    name: 'EC plug fan',
+    point: '-.10m .56m .20m',
+    normal: '0m .62m .78m',
+    description:
+      'A backward-curved centrifugal impeller moves air through the coil and discharges it toward the raised-floor plenum.',
+  },
+  {
+    id: 'filter',
+    name: 'Air filter',
+    point: '.17m 1.83m .17m',
+    normal: '0m 1m 0m',
+    description:
+      'A removable cassette traps debris before return air reaches the coil. Pressure taps monitor resistance across the filter.',
+  },
+  {
+    id: 'water',
+    name: 'Chilled-water pipes',
+    point: '.61m .81m .20m',
+    normal: '.70m 0m .70m',
+    description:
+      'Supply and return pipes connect the coil to the chilled-water loop. A modulating valve controls flow through the unit.',
+  },
+  {
+    id: 'drain',
+    name: 'Condensate drain',
+    point: '-.47m .37m .25m',
+    normal: '0m 0m 1m',
+    description:
+      'The pan collects moisture from the coil. The trapped drain carries condensate away from the cabinet.',
+  },
+  {
+    id: 'controls',
+    name: 'Controls & wiring',
+    point: '-.36m 1.88m .44m',
+    normal: '0m 0m 1m',
+    description:
+      'Unit controls coordinate fan speed, water-valve position and sensor inputs. The front display surfaces status and alarms.',
+  },
 ];
 
 const models = {
-  crah: { asset: 'crah-material-detail.glb', title: 'Inside a chilled-water CRAH', alt: 'CRAH cutaway showing coil, fan, filter and water connections', orbit: '26deg 70deg 105%', components },
+  crah: {
+    asset: 'crah-material-detail.glb',
+    title: 'Inside a chilled-water CRAH',
+    alt: 'CRAH cutaway showing coil, fan, filter and water connections',
+    orbit: '26deg 70deg 105%',
+    components,
+  },
 
   electrical: {
     asset: 'electrical-equipment.glb',
@@ -72,11 +121,39 @@ const models = {
     orbit: '4deg 72deg 98%',
     heading: 'Electrical Equipment',
     components: [
-      { id: 'switchgear', name: 'Low-voltage switchgear', point: '-3.69m 2.70m .50m', normal: '0m .65m 1m', description: 'The main lineup receives incoming power and distributes it through protected outgoing feeders.' },
-      { id: 'mcc', name: 'Motor control centre', point: '-2.18m 2.70m .50m', normal: '0m .65m 1m', description: 'The MCC groups controls and protective devices for the room’s motor feeders.' },
-      { id: 'ladder', name: 'Overhead cable ladder', point: '.14m .21m .49m', normal: '0m .65m 1m', description: 'The ladder carries feeders above the access aisle and supports the cable runs along their route.' },
-      { id: 'busduct', name: 'Busduct', point: '3.08m .44m .27m', normal: '0m .65m 1m', description: 'The enclosed busbars provide a compact route for distributing electrical power.' }
-    ]
+      {
+        id: 'switchgear',
+        name: 'Low-voltage switchgear',
+        point: '-3.69m 2.70m .50m',
+        normal: '0m .65m 1m',
+        description:
+          'The main lineup receives incoming power and distributes it through protected outgoing feeders.',
+      },
+      {
+        id: 'mcc',
+        name: 'Motor control centre',
+        point: '-2.18m 2.70m .50m',
+        normal: '0m .65m 1m',
+        description:
+          'The MCC groups controls and protective devices for the room’s motor feeders.',
+      },
+      {
+        id: 'ladder',
+        name: 'Overhead cable ladder',
+        point: '.14m .21m .49m',
+        normal: '0m .65m 1m',
+        description:
+          'The ladder carries feeders above the access aisle and supports the cable runs along their route.',
+      },
+      {
+        id: 'busduct',
+        name: 'Busduct',
+        point: '3.08m .44m .27m',
+        normal: '0m .65m 1m',
+        description:
+          'The enclosed busbars provide a compact route for distributing electrical power.',
+      },
+    ],
   },
   cleanroom: {
     asset: 'cleanroom-equipment.glb',
@@ -84,51 +161,178 @@ const models = {
     orbit: '3deg 73deg 98%',
     heading: 'Cleanroom Equipment',
     components: [
-      { id: 'airlock', name: 'Airlock door', point: '-3.87m 3.14m .12m', normal: '0m .65m 1m', description: 'The airlock controls the transition between adjacent areas and limits air exchange at the entrance.' },
-      { id: 'ffu', name: 'Fan filter unit', point: '-2.12m .78m .61m', normal: '0m .65m 1m', description: 'The ceiling-mounted fan filter unit supplies filtered air to the production zone.' },
-      { id: 'pressure', name: 'Room pressure monitor', point: '-.56m .86m .17m', normal: '0m .65m 1m', description: 'The monitor displays the pressure difference used to check airflow direction between adjoining areas.' },
-      { id: 'bench', name: 'ESD workstation', point: '1.40m 2.03m .47m', normal: '0m .65m 1m', description: 'The work surface supports handling and assembly of static-sensitive electronic components.' },
-      { id: 'return', name: 'Low-level return grille', point: '3.72m .78m .09m', normal: '0m .65m 1m', description: 'The grille provides a return path from the occupied zone back to the air handling system.' }
-    ]
+      {
+        id: 'airlock',
+        name: 'Airlock door',
+        point: '-3.87m 3.14m .12m',
+        normal: '0m .65m 1m',
+        description:
+          'The airlock controls the transition between adjacent areas and limits air exchange at the entrance.',
+      },
+      {
+        id: 'ffu',
+        name: 'Fan filter unit',
+        point: '-2.12m .78m .61m',
+        normal: '0m .65m 1m',
+        description:
+          'The ceiling-mounted fan filter unit supplies filtered air to the production zone.',
+      },
+      {
+        id: 'pressure',
+        name: 'Room pressure monitor',
+        point: '-.56m .86m .17m',
+        normal: '0m .65m 1m',
+        description:
+          'The monitor displays the pressure difference used to check airflow direction between adjoining areas.',
+      },
+      {
+        id: 'bench',
+        name: 'ESD workstation',
+        point: '1.40m 2.03m .47m',
+        normal: '0m .65m 1m',
+        description:
+          'The work surface supports handling and assembly of static-sensitive electronic components.',
+      },
+      {
+        id: 'return',
+        name: 'Low-level return grille',
+        point: '3.72m .78m .09m',
+        normal: '0m .65m 1m',
+        description:
+          'The grille provides a return path from the occupied zone back to the air handling system.',
+      },
+    ],
   },
   hall: {
-    asset: 'data-hall-material-detail.glb', title: 'Airflow inside the data hall',
+    asset: 'data-hall-material-detail.glb',
+    title: 'Airflow inside the data hall',
     alt: 'Cutaway data centre room with CRAH, server racks, raised floor and overhead cable tray',
     orbit: '20deg 65deg 98%',
     components: [
-      { id:'cr', name:'Downflow CRAH', point:'-3.62m 1.74m .50m', normal:'0m 0m 1m', description:'The CRAH draws in warm return air, cools it through the coil and supplies air below the floor.' },
-      { id:'grille', name:'Perforated floor grille', point:'-1.85m .364m .96m', normal:'0m 1m 0m', description:'Perforated tiles let supply air rise from the plenum in front of the rack intake.' },
-      { id:'rack', name:'Server rack intake', point:'-1.35m 1.42m .69m', normal:'0m 0m 1m', description:'Servers draw cooler air from the front and exhaust warmer air at the back.' },
-      { id:'loop', name:'Chilled-water connection', point:'-2.86m .78m .19m', normal:'0m .5m 1m', description:'The blue and orange pipe runs represent the chilled-water supply and return. The pump circulates water from the plant to the CRAH.' }
-    ]
-  }
+      {
+        id: 'cr',
+        name: 'Downflow CRAH',
+        point: '-3.62m 1.74m .50m',
+        normal: '0m 0m 1m',
+        description:
+          'The CRAH draws in warm return air, cools it through the coil and supplies air below the floor.',
+      },
+      {
+        id: 'grille',
+        name: 'Perforated floor grille',
+        point: '-1.85m .364m .96m',
+        normal: '0m 1m 0m',
+        description:
+          'Perforated tiles let supply air rise from the plenum in front of the rack intake.',
+      },
+      {
+        id: 'rack',
+        name: 'Server rack intake',
+        point: '-1.35m 1.42m .69m',
+        normal: '0m 0m 1m',
+        description:
+          'Servers draw cooler air from the front and exhaust warmer air at the back.',
+      },
+      {
+        id: 'loop',
+        name: 'Chilled-water connection',
+        point: '-2.86m .78m .19m',
+        normal: '0m .5m 1m',
+        description:
+          'The blue and orange pipe runs represent the chilled-water supply and return. The pump circulates water from the plant to the CRAH.',
+      },
+    ],
+  },
 };
 
 const electricalRoom = {
-    asset: 'electrical-fitout.glb',
-    alt: 'Electrical room with low-voltage switchgear, busduct, MCC and cable ladders',
-    orbit: '24deg 57deg 105%',
-    heading: 'Inside the Electrical Room',
-    components: [
-      { id: 'switchgear', name: 'Low-voltage switchgear', point: '-.61m 1.9m -10.01m', normal: '0m 0m 1m', description: 'The main lineup receives incoming power and distributes it through protected outgoing feeders.' },
-      { id: 'mcc', name: 'Motor control centre', point: '-4.61m 1.66m -5m', normal: '1m 0m 0m', description: 'The MCC groups controls and protective devices for the room’s motor feeders.' },
-      { id: 'ladder', name: 'Overhead cable ladder', point: '2.48m 4.09m -6.33m', normal: '1m 1m 0m', description: 'The ladder carries feeders above the access aisle and supports the cable runs along their route.' },
-      { id: 'busduct', name: 'Busduct', point: '-.9m 3.53m -12.36m', normal: '0m 1m 0m', description: 'The enclosed busbars provide a compact route for distributing electrical power.' }
-    ]
+  asset: 'electrical-fitout.glb',
+  alt: 'Electrical room with low-voltage switchgear, busduct, MCC and cable ladders',
+  orbit: '24deg 57deg 105%',
+  heading: 'Inside the Electrical Room',
+  components: [
+    {
+      id: 'switchgear',
+      name: 'Low-voltage switchgear',
+      point: '-.61m 1.9m -10.01m',
+      normal: '0m 0m 1m',
+      description:
+        'The main lineup receives incoming power and distributes it through protected outgoing feeders.',
+    },
+    {
+      id: 'mcc',
+      name: 'Motor control centre',
+      point: '-4.61m 1.66m -5m',
+      normal: '1m 0m 0m',
+      description:
+        'The MCC groups controls and protective devices for the room’s motor feeders.',
+    },
+    {
+      id: 'ladder',
+      name: 'Overhead cable ladder',
+      point: '2.48m 4.09m -6.33m',
+      normal: '1m 1m 0m',
+      description:
+        'The ladder carries feeders above the access aisle and supports the cable runs along their route.',
+    },
+    {
+      id: 'busduct',
+      name: 'Busduct',
+      point: '-.9m 3.53m -12.36m',
+      normal: '0m 1m 0m',
+      description:
+        'The enclosed busbars provide a compact route for distributing electrical power.',
+    },
+  ],
 };
 
 const cleanroomRoom = {
-    asset: 'cleanroom-fitout.glb',
-    alt: 'Cleanroom cutaway with fan filter units, airlock, air returns and ESD workstations',
-    orbit: '22deg 57deg 106%',
-    heading: 'Inside the Cleanroom',
-    components: [
-      { id: 'airlock', name: 'Airlock door', point: '2.25m 1.65m -9.29m', normal: '0m 0m 1m', description: 'The airlock controls the transition between adjacent areas and limits air exchange at the entrance.' },
-      { id: 'ffu', name: 'Fan filter unit', point: '-3.6m 4.83m -1.35m', normal: '0m 1m 0m', description: 'The ceiling-mounted fan filter unit supplies filtered air to the production zone.' },
-      { id: 'pressure', name: 'Room pressure monitor', point: '5.25m 1.63m -9.21m', normal: '0m 0m 1m', description: 'The monitor displays the pressure difference used to check airflow direction between adjoining areas.' },
-      { id: 'bench', name: 'ESD workstation', point: '-1.5m 1.04m -3.1m', normal: '0m 1m 0m', description: 'The work surface supports handling and assembly of static-sensitive electronic components.' },
-      { id: 'return', name: 'Low-level return grille', point: '-6.61m .65m -4m', normal: '1m 0m 0m', description: 'The grille provides a return path from the occupied zone back to the air handling system.' }
-    ]
+  asset: 'cleanroom-fitout.glb',
+  alt: 'Cleanroom cutaway with fan filter units, airlock, air returns and ESD workstations',
+  orbit: '22deg 57deg 106%',
+  heading: 'Inside the Cleanroom',
+  components: [
+    {
+      id: 'airlock',
+      name: 'Airlock door',
+      point: '2.25m 1.65m -9.29m',
+      normal: '0m 0m 1m',
+      description:
+        'The airlock controls the transition between adjacent areas and limits air exchange at the entrance.',
+    },
+    {
+      id: 'ffu',
+      name: 'Fan filter unit',
+      point: '-3.6m 4.83m -1.35m',
+      normal: '0m 1m 0m',
+      description:
+        'The ceiling-mounted fan filter unit supplies filtered air to the production zone.',
+    },
+    {
+      id: 'pressure',
+      name: 'Room pressure monitor',
+      point: '5.25m 1.63m -9.21m',
+      normal: '0m 0m 1m',
+      description:
+        'The monitor displays the pressure difference used to check airflow direction between adjoining areas.',
+    },
+    {
+      id: 'bench',
+      name: 'ESD workstation',
+      point: '-1.5m 1.04m -3.1m',
+      normal: '0m 1m 0m',
+      description:
+        'The work surface supports handling and assembly of static-sensitive electronic components.',
+    },
+    {
+      id: 'return',
+      name: 'Low-level return grille',
+      point: '-6.61m .65m -4m',
+      normal: '1m 0m 0m',
+      description:
+        'The grille provides a return path from the occupied zone back to the air handling system.',
+    },
+  ],
 };
 
 const electricalPair = {
@@ -137,64 +341,100 @@ const electricalPair = {
   alt: 'Low-voltage switchgear and motor control centre side by side',
   orbit: '12deg 74deg 95%',
   components: models.electrical.components.slice(0, 2).map((item, index) => ({
-    ...item, point: index === 0 ? '-.75m 2.70m .50m' : '.76m 2.70m .50m'
-  }))
+    ...item,
+    point: index === 0 ? '-.75m 2.70m .50m' : '.76m 2.70m .50m',
+  })),
 };
 
 const referencePhotos = {
-  "crah": [
+  crah: [
     {
-      "asset": "crac-cabinet",
-      "caption": "Computer room cooling cabinet",
-      "author": "Robert.Harker",
-      "license": "3.0",
-      "file": "CRAC_Cabinet_1.jpg"
+      asset: 'crac-cabinet',
+      caption: 'Computer room cooling cabinet',
+      author: 'Robert.Harker',
+      license: '3.0',
+      file: 'CRAC_Cabinet_1.jpg',
     },
     {
-      "asset": "crac-panel",
-      "caption": "Cooling cabinet service panel",
-      "author": "Robert.Harker",
-      "license": "3.0",
-      "file": "CRAC_Panel_2.jpg"
+      asset: 'crac-panel',
+      caption: 'Cooling cabinet service panel',
+      author: 'Robert.Harker',
+      license: '3.0',
+      file: 'CRAC_Panel_2.jpg',
     },
     {
-      "asset": "crac-row",
-      "caption": "Row of computer room cooling cabinets",
-      "author": "Robert.Harker",
-      "license": "3.0",
-      "file": "CRAC_Cabinets_2.jpg"
+      asset: 'crac-row',
+      caption: 'Row of computer room cooling cabinets',
+      author: 'Robert.Harker',
+      license: '3.0',
+      file: 'CRAC_Cabinets_2.jpg',
     },
     {
-      "asset": "crac-internals",
-      "caption": "Cooling cabinet interior",
-      "author": "Robert.Harker",
-      "license": "3.0",
-      "file": "CRAC_Panel_1.jpg"
-    }
+      asset: 'crac-internals',
+      caption: 'Cooling cabinet interior',
+      author: 'Robert.Harker',
+      license: '3.0',
+      file: 'CRAC_Panel_1.jpg',
+    },
   ],
   electrical: [
-    { image: 'reference-switchgear.jpg', caption: 'Main electrical distribution switchgear', file: 'Electrical_Main_and_distribution_panel_for_480_volt.JPG', author: 'Zaereth', license: '4.0' },
-    { image: 'reference-mcc.jpg', caption: 'Motor control centre lineup', file: 'Motor_Control_Center_480_Volt.jpg', author: 'Wtshymanski', license: '3.0' },
-    { image: 'reference-electrical-breakers.jpg', caption: 'Circuit breakers inside a motor control centre', file: 'Motor_control_center_(MCC).jpg', author: 'Ami Abdul-rahman', licenseLabel: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' }
+    {
+      image: 'reference-switchgear.jpg',
+      caption: 'Main electrical distribution switchgear',
+      file: 'Electrical_Main_and_distribution_panel_for_480_volt.JPG',
+      author: 'Zaereth',
+      license: '4.0',
+    },
+    {
+      image: 'reference-mcc.jpg',
+      caption: 'Motor control centre lineup',
+      file: 'Motor_Control_Center_480_Volt.jpg',
+      author: 'Wtshymanski',
+      license: '3.0',
+    },
+    {
+      image: 'reference-electrical-breakers.jpg',
+      caption: 'Circuit breakers inside a motor control centre',
+      file: 'Motor_control_center_(MCC).jpg',
+      author: 'Ami Abdul-rahman',
+      licenseLabel: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
   ],
   cleanroom: [
-    { image: 'reference-cleanroom-interior.jpg', caption: 'Cleanroom ceiling with air filter inlets', file: 'Cleanroom_inside.jpg', author: 'Stan Zurek', license: '2.5' },
-    { image: 'reference-cleanroom-entry.jpg', caption: 'Cleanroom air shower', file: 'Cleanroom_air_shower.jpg', author: 'NASA' },
-    { image: 'reference-cleanroom-wafer.jpg', caption: 'Wafer handling inside a cleanroom', file: 'Inside_the_Cleanroom_III.jpg', author: 'Niftyfiftycat', license: '4.0' }
-  ]
+    {
+      image: 'reference-cleanroom-interior.jpg',
+      caption: 'Cleanroom ceiling with air filter inlets',
+      file: 'Cleanroom_inside.jpg',
+      author: 'Stan Zurek',
+      license: '2.5',
+    },
+    {
+      image: 'reference-cleanroom-entry.jpg',
+      caption: 'Cleanroom air shower',
+      file: 'Cleanroom_air_shower.jpg',
+      author: 'NASA',
+    },
+    {
+      image: 'reference-cleanroom-wafer.jpg',
+      caption: 'Wafer handling inside a cleanroom',
+      file: 'Inside_the_Cleanroom_III.jpg',
+      author: 'Niftyfiftycat',
+      license: '4.0',
+    },
+  ],
 };
 
-const byId = id => document.getElementById(id);
+const byId = (id) => document.getElementById(id);
 const grid = byId('project-grid');
 const dialog = byId('dialog');
 const dialogBody = byId('dialog-body');
-const activeProject = projects.find(project => project.id === new URLSearchParams(location.search).get('id'));
+const activeProject = projects.find(
+  (project) => project.id === new URLSearchParams(location.search).get('id'),
+);
 let dialogOpener = null;
 
 function setupPortfolio() {
-  const system = byId('system-filter');
-  const delivery = byId('delivery-filter');
-  const browser = byId('project-browser');
   const preview = byId('project-preview');
   const image = byId('project-preview-image');
   let previewed = '';
@@ -208,16 +448,16 @@ function setupPortfolio() {
     byId('project-preview-type').textContent = project.type;
     byId('project-preview-title').textContent = project.title;
     for (const link of grid.querySelectorAll('.project')) {
-      link.toggleAttribute('data-preview-active', link.dataset.project === project.id);
+      link.toggleAttribute(
+        'data-preview-active',
+        link.dataset.project === project.id,
+      );
     }
   }
 
-  function render() {
-    const matches = projects.filter(project =>
-      (!system.value || project.systems.includes(system.value)) &&
-      (!delivery.value || project.delivery === delivery.value));
-    browser.hidden = !matches.length;
-    grid.innerHTML = matches.map(project => `
+  grid.innerHTML = projects
+    .map(
+      (project) => `
       <a class="project" data-project="${project.id}" href="./project.html?id=${project.id}">
         <span class="project-image"><img src="./assets/${project.image}" alt="" width="900" height="600" loading="lazy"></span>
         <span class="card-content">
@@ -226,39 +466,37 @@ function setupPortfolio() {
           <span class="card-summary">${project.summary}</span>
           <span class="card-footer">View Solution</span>
         </span>
-      </a>`).join('');
-    previewed = '';
-    showPreview(matches[0]);
-    byId('result-count').textContent = `${matches.length} ${matches.length === 1 ? 'solution' : 'solutions'}`;
-    byId('empty-projects').hidden = matches.length !== 0;
-    byId('clear-filters').hidden = !(system.value || delivery.value);
-  }
+      </a>`,
+    )
+    .join('');
+  showPreview(projects[0]);
 
   function previewLink(event) {
     const link = event.target.closest('[data-project]');
-    if (link) showPreview(projects.find(project => project.id === link.dataset.project));
+    if (link)
+      showPreview(
+        projects.find((project) => project.id === link.dataset.project),
+      );
   }
-  function clear() { system.value = ''; delivery.value = ''; render(); }
-  system.addEventListener('change', render);
-  delivery.addEventListener('change', render);
   grid.addEventListener('mouseover', previewLink);
   grid.addEventListener('focusin', previewLink);
-  grid.addEventListener('click', previewLink);
-  byId('clear-filters').addEventListener('click', clear);
-  document.querySelector('[data-reset-filters]').addEventListener('click', clear);
-  render();
 }
 
 function showProject(project) {
   const page = byId('project-content');
   if (!project) {
-    page.innerHTML = '<div class="empty"><h1>Solution unavailable</h1><p><a class="text-button" href="./#projects">View all solutions</a></p></div>';
+    page.innerHTML =
+      '<div class="empty"><h1>Solution unavailable</h1><p><a class="text-button" href="./#projects">View all solutions</a></p></div>';
     return;
   }
   const equipment = models[project.model];
   const isCrah = project.model === 'crah';
   const isElectrical = project.model === 'electrical';
-  const room = isCrah ? models.hall : isElectrical ? electricalRoom : cleanroomRoom;
+  const room = isCrah
+    ? models.hall
+    : isElectrical
+      ? electricalRoom
+      : cleanroomRoom;
   const header = document.querySelector('.masthead');
   document.title = `${project.title} | PT. Green Cold`;
   page.innerHTML = `
@@ -290,18 +528,24 @@ function showProject(project) {
         <div><h2 id="explorer-heading">${equipment.heading ?? 'Inside the Data Hall'}</h2></div>
         <p id="viewer-help">Rotate the ${room ? 'room' : 'equipment'} and select a numbered point to inspect a component.</p>
       </div>
-      ${isCrah ? `<div class="viewer-modes" role="group" aria-label="Model and render views">
+      ${
+        isCrah
+          ? `<div class="viewer-modes" role="group" aria-label="Model and render views">
         <button type="button" data-view="room" aria-pressed="true">Room View</button>
         <button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button>
         <button type="button" data-view="interior" aria-pressed="false">Interior Render</button>
-      </div>` : isElectrical ? `<div class="viewer-modes" role="group" aria-label="Room and equipment views">
+      </div>`
+          : isElectrical
+            ? `<div class="viewer-modes" role="group" aria-label="Room and equipment views">
         <button type="button" data-view="room" aria-pressed="true">Room View</button>
         <button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button>
         <button type="button" data-view="pair" aria-pressed="false">Switchgear &amp; MCC</button>
-      </div>` : `<div class="viewer-modes" role="group" aria-label="Room and equipment views">
+      </div>`
+            : `<div class="viewer-modes" role="group" aria-label="Room and equipment views">
         <button type="button" data-view="room" aria-pressed="true">Room View</button>
         <button type="button" data-view="equipment" aria-pressed="false">Equipment Close-up</button>
-      </div>`}
+      </div>`
+      }
       <div id="viewer-mount"></div>
     </section>
     <section class="project-gallery shell" aria-labelledby="gallery-heading">
@@ -313,39 +557,57 @@ function showProject(project) {
         </div>
       </div>
       <div class="project-gallery-grid" id="project-photos" role="region" aria-labelledby="gallery-heading" tabindex="0">
-        ${referencePhotos[project.model].map(photo => {
-          const image = photo.image ?? `reference-${photo.asset}.webp`;
-          return `<figure>
+        ${referencePhotos[project.model]
+          .map((photo) => {
+            const image = photo.image ?? `reference-${photo.asset}.webp`;
+            return `<figure>
             <a href="./assets/${image}"><img src="./assets/${image}" alt="${photo.caption}" loading="lazy"></a>
-            <figcaption>${photo.caption}${photo.file ? `<small>
+            <figcaption>${photo.caption}${
+              photo.file
+                ? `<small>
               <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.file)}">${photo.author}</a> ·
               ${photo.licenseUrl ? `<a href="${photo.licenseUrl}">${photo.licenseLabel}</a>` : photo.license ? `<a href="https://creativecommons.org/licenses/by-sa/${photo.license}/">CC BY-SA ${photo.license}</a>` : 'Public domain'}${photo.image ? '' : ' · Resized'}
-            </small>` : ''}</figcaption>
+            </small>`
+                : ''
+            }</figcaption>
           </figure>`;
-        }).join('')}
+          })
+          .join('')}
       </div>
     </section>
-    ${projects.length > 1 ? `<section class="related-projects shell" aria-labelledby="related-heading">
+    ${
+      projects.length > 1
+        ? `<section class="related-projects shell" aria-labelledby="related-heading">
       <div class="related-project-heading"><h2 id="related-heading">Related Projects</h2><a class="button button-outline" href="./#projects">All Projects</a></div>
       <div class="related-project-grid">
-        ${projects.filter(item => item.id !== project.id).map(item => `
+        ${projects
+          .filter((item) => item.id !== project.id)
+          .map(
+            (item) => `
           <a class="project-preview related-project-card" href="./project.html?id=${item.id}">
             <img src="./assets/${item.image}" alt="" loading="lazy">
             <span class="project-preview-caption"><strong>${item.title}</strong></span>
-          </a>`).join('')}
+          </a>`,
+          )
+          .join('')}
       </div>
-    </section>` : ''}`;
+    </section>`
+        : ''
+    }`;
   page.querySelector('.case-opening').prepend(header);
   header.className = 'masthead shell case-opening-nav';
   const modes = page.querySelectorAll('[data-view]');
   function showView(view) {
-    const model = view === 'room' ? room : view === 'pair' ? electricalPair : equipment;
-    for (const mode of modes) mode.setAttribute('aria-pressed', String(mode.dataset.view === view));
+    const model =
+      view === 'room' ? room : view === 'pair' ? electricalPair : equipment;
+    for (const mode of modes)
+      mode.setAttribute('aria-pressed', String(mode.dataset.view === view));
     const help = byId('viewer-help');
     help.hidden = view === 'interior';
-    help.textContent = view === 'room'
-      ? 'Rotate the room and select a numbered point to inspect a component.'
-      : 'Rotate the equipment and select a numbered point to inspect a component.';
+    help.textContent =
+      view === 'room'
+        ? 'Rotate the room and select a numbered point to inspect a component.'
+        : 'Rotate the equipment and select a numbered point to inspect a component.';
     if (view === 'interior') {
       byId('viewer-mount').innerHTML = `
         <figure class="interior-render">
@@ -370,9 +632,11 @@ function showProject(project) {
       </div>`;
     setupViewer(model, view === 'equipment' ? project.model : view);
   }
-  for (const mode of modes) mode.addEventListener('click', () => {
-    if (mode.getAttribute('aria-pressed') !== 'true') showView(mode.dataset.view);
-  });
+  for (const mode of modes)
+    mode.addEventListener('click', () => {
+      if (mode.getAttribute('aria-pressed') !== 'true')
+        showView(mode.dataset.view);
+    });
   showView(room ? 'room' : 'equipment');
   setupPhotoCarousel();
 }
@@ -381,10 +645,12 @@ function setupPhotoCarousel() {
   const track = byId('project-photos');
   const previous = byId('gallery-previous');
   const next = byId('gallery-next');
-  const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
+  const step = () =>
+    track.children[1].offsetLeft - track.children[0].offsetLeft;
   function updateControls() {
     previous.disabled = track.scrollLeft <= 1;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    next.disabled =
+      track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
   }
   previous.addEventListener('click', () => track.scrollBy({ left: -step() }));
   next.addEventListener('click', () => track.scrollBy({ left: step() }));
@@ -398,14 +664,17 @@ function setupViewer(config, modelId) {
   const status = byId('viewer-status');
   let pointerStart = null;
   function select(id) {
-    const item = config.components.find(component => component.id === id);
+    const item = config.components.find((component) => component.id === id);
     if (!item) return;
     byId('component-title').textContent = item.name;
     byId('component-description').textContent = item.description;
     for (const button of document.querySelectorAll('[data-component]'))
-      button.setAttribute('aria-pressed', String(button.dataset.component === id));
+      button.setAttribute(
+        'aria-pressed',
+        String(button.dataset.component === id),
+      );
   }
-  config.components.forEach((item,index) => {
+  config.components.forEach((item, index) => {
     const number = index + 1;
     const hotspot = document.createElement('button');
     hotspot.type = 'button';
@@ -427,25 +696,45 @@ function setupViewer(config, modelId) {
     menu.append(option);
   });
   select(config.components[0].id);
-  model.addEventListener('load', () => { status.parentElement.hidden = true; });
-  model.addEventListener('error', () => { status.parentElement.hidden = false; status.textContent = '3D unavailable · use the component list'; });
+  model.addEventListener('load', () => {
+    status.parentElement.hidden = true;
+  });
+  model.addEventListener('error', () => {
+    status.parentElement.hidden = false;
+    status.textContent = '3D unavailable · use the component list';
+  });
   if (modelId === 'crah') {
-    model.addEventListener('pointerdown', event => { pointerStart = { x:event.clientX,y:event.clientY }; });
-    model.addEventListener('pointercancel', () => { pointerStart = null; });
-    model.addEventListener('click', event => {
-      if (!pointerStart || !model.loaded || typeof model.positionAndNormalFromPoint !== 'function') return;
-      const distance = Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y);
+    model.addEventListener('pointerdown', (event) => {
+      pointerStart = { x: event.clientX, y: event.clientY };
+    });
+    model.addEventListener('pointercancel', () => {
+      pointerStart = null;
+    });
+    model.addEventListener('click', (event) => {
+      if (
+        !pointerStart ||
+        !model.loaded ||
+        typeof model.positionAndNormalFromPoint !== 'function'
+      )
+        return;
+      const distance = Math.hypot(
+        event.clientX - pointerStart.x,
+        event.clientY - pointerStart.y,
+      );
       pointerStart = null;
       if (distance > 7 || event.target.closest('button')) return;
-      const hit = model.positionAndNormalFromPoint(event.clientX,event.clientY)?.position;
+      const hit = model.positionAndNormalFromPoint(
+        event.clientX,
+        event.clientY,
+      )?.position;
       if (!hit) return;
-      const { x,y,z } = hit;
-      if (y > 1.78 && z > .36) select('controls');
+      const { x, y, z } = hit;
+      if (y > 1.78 && z > 0.36) select('controls');
       else if (y > 1.55) select('filter');
-      else if (x > .45 && y > .35 && y < 1.45) select('water');
-      else if (y > .9 && y < 1.55) select('coil');
-      else if (x < -.36 && y < .68 && y > .24) select('drain');
-      else if (y < .74 && y > .24 && Math.abs(x) < .43) select('fan');
+      else if (x > 0.45 && y > 0.35 && y < 1.45) select('water');
+      else if (y > 0.9 && y < 1.55) select('coil');
+      else if (x < -0.36 && y < 0.68 && y > 0.24) select('drain');
+      else if (y < 0.74 && y > 0.24 && Math.abs(x) < 0.43) select('fan');
     });
   }
   byId('reset-view').addEventListener('click', () => {
@@ -476,10 +765,15 @@ if (grid) {
 } else {
   showProject(activeProject);
   const summaryButton = document.querySelector('[data-technical-summary]');
-  summaryButton?.addEventListener('click', () => showTechnicalSummary(activeProject, summaryButton));
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog || event.target.closest('.close-dialog')) dialog.close();
+  summaryButton?.addEventListener('click', () =>
+    showTechnicalSummary(activeProject, summaryButton),
+  );
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog || event.target.closest('.close-dialog'))
+      dialog.close();
     if (event.target.closest('[data-print]')) window.print();
   });
-  dialog.addEventListener('close', () => dialogOpener?.focus({ preventScroll: true }));
+  dialog.addEventListener('close', () =>
+    dialogOpener?.focus({ preventScroll: true }),
+  );
 }
